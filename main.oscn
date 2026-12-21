@@ -1,0 +1,3199 @@
+[orb_scene format=3]
+
+[ext_resource type="GraphScript" path="res://yard.ograph" id="e1"]
+[ext_resource type="Texture2D" path="res://court/azulejo.png" id="e2"]
+[ext_resource type="Texture2D" path="res://court/murals.png" id="e3"]
+[ext_resource type="PackedScene" path="res://court/court.glb" id="e4"]
+[ext_resource type="ArrayMesh" path="res://drones/wasp.mesh" id="e5"]
+[ext_resource type="ArrayMesh" path="res://drones/sentry.mesh" id="e6"]
+[ext_resource type="ArrayMesh" path="res://drones/hauler.mesh" id="e7"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/shot.wav" id="e8"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/scatter.wav" id="e9"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/rail.wav" id="e10"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/hit.wav" id="e11"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/burst.wav" id="e12"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/hurt.wav" id="e13"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/take.wav" id="e14"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/reload.wav" id="e15"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/wave.wav" id="e16"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/zap.wav" id="e17"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/step.wav" id="e18"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/land.wav" id="e19"]
+[ext_resource type="AudioStreamWAV" path="res://sounds/ambient.wav" id="e20"]
+[ext_resource type="PackedScene" path="res://racers/raider.glb" id="e21"]
+[ext_resource type="PackedScene" path="res://Pike.glb" id="e22"]
+[ext_resource type="ArrayMesh" path="res://guns/scatter.mesh" id="e23"]
+[ext_resource type="ArrayMesh" path="res://guns/rail.mesh" id="e24"]
+
+[sub_resource type="Shader" id="s1"]
+code = "shader_type sky;\nuniform vec3 zenith : source_color = vec3(0.06, 0.25, 0.80);\nuniform vec3 horizon : source_color = vec3(0.55, 0.80, 0.97);\nuniform float dim = 1.0;\nuniform float stars = 0.0;\nfloat hash21(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5453); }\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x), mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);\n}\nfloat fbm(vec2 p) {\n\tfloat a = 0.5;\n\tfloat s = 0.0;\n\tfor (int i = 0; i < 5; i++) { s += a * value(p); p = p * 2.03 + 11.7; a *= 0.5; }\n\treturn s;\n}\nvoid sky() {\n\tvec3 d = EYEDIR;\n\tfloat h = clamp(d.y, -0.2, 1.0);\n\tvec3 col = mix(horizon, zenith, pow(clamp(h, 0.0, 1.0), 0.5));\n\tif (d.y > 0.0) {\n\t\tvec2 p = d.xz / (d.y + 0.28) * 1.7 + vec2(TIME * 0.012, 0.0);\n\t\tfloat c = fbm(p);\n\t\tfloat body = smoothstep(0.46, 0.7, c);\n\t\tfloat lit = clamp(0.5 + (fbm(p + vec2(0.18, -0.12)) - c) * 3.0, 0.0, 1.0);\n\t\tvec3 cloud = mix(vec3(0.55, 0.68, 0.92), vec3(1.0, 0.98, 0.94), lit);\n\t\tcol = mix(col, cloud * dim, body * smoothstep(0.0, 0.2, d.y));\n\t\tvec2 cell = floor(d.xz / (d.y + 0.28) * 70.0);\n\t\tcol += stars * step(0.992, hash21(cell)) * (1.0 - body) * smoothstep(0.1, 0.4, d.y);\n\t}\n\tCOLOR = col;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s2"]
+shader = SubResource("s1")
+
+[sub_resource type="Sky" id="s3"]
+sky_material = SubResource("s2")
+
+[sub_resource type="Environment" id="s4"]
+background_mode = 2
+sky = SubResource("s3")
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.46, 0.82, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 3
+tonemap_exposure = 0.85
+tonemap_white = 7.0
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.05
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.61, 0.82, 0.96, 1)
+fog_density = 0.0009
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_saturation = 1.2
+adjustment_contrast = 1.12
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.6
+
+[sub_resource type="Shader" id="s5"]
+code = "shader_type spatial;\nrender_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blend_mix, fog_disabled;\nuniform sampler2D depth_tex : hint_depth_texture, repeat_disable, filter_nearest;\nuniform sampler2D normal_tex : hint_normal_roughness_texture, repeat_disable, filter_nearest;\nuniform vec3 ink : source_color = vec3(0.049, 0.058, 0.092);\nuniform float line = 1.0;\nvoid vertex() { POSITION = vec4(VERTEX.xy, 1.0, 1.0); }\nfloat eye_depth(vec2 uv, mat4 inv_proj) {\n\tfloat d = texture(depth_tex, uv).r;\n\tif (d <= 0.0) { return 1000.0; }\n\tvec4 v = inv_proj * vec4(uv * 2.0 - 1.0, d, 1.0);\n\treturn -v.z / v.w;\n}\nvoid fragment() {\n\t// Whole pixels only: a fractional offset lands on different rows and makes stripes on flat ground.\n\tvec2 px = max(1.0, floor(line * VIEWPORT_SIZE.y / 540.0)) / VIEWPORT_SIZE;\n\tvec2 uv = SCREEN_UV;\n\tfloat d0 = eye_depth(uv, INV_PROJECTION_MATRIX);\n\tfloat dl = eye_depth(uv - vec2(px.x, 0.0), INV_PROJECTION_MATRIX);\n\tfloat dr = eye_depth(uv + vec2(px.x, 0.0), INV_PROJECTION_MATRIX);\n\tfloat du = eye_depth(uv - vec2(0.0, px.y), INV_PROJECTION_MATRIX);\n\tfloat dd = eye_depth(uv + vec2(0.0, px.y), INV_PROJECTION_MATRIX);\n\tfloat step_depth = max(abs(dl + dr - 2.0 * d0), abs(du + dd - 2.0 * d0));\n\tvec3 n0 = texture(normal_tex, uv).xyz * 2.0 - 1.0;\n\t// A surface seen at a grazing angle changes depth fast from pixel to pixel without having an edge.\n\tfloat graze = 1.0 / max(abs(n0.z), 0.12);\n\tfloat edge = smoothstep(0.03, 0.09, step_depth / ((0.05 * d0 + 0.5) * graze * graze * 0.6));\n\tvec3 nl = texture(normal_tex, uv - vec2(px.x, 0.0)).xyz * 2.0 - 1.0;\n\tvec3 nr = texture(normal_tex, uv + vec2(px.x, 0.0)).xyz * 2.0 - 1.0;\n\tvec3 nu = texture(normal_tex, uv - vec2(0.0, px.y)).xyz * 2.0 - 1.0;\n\tvec3 nd = texture(normal_tex, uv + vec2(0.0, px.y)).xyz * 2.0 - 1.0;\n\tfloat crease = 1.0 - min(min(dot(n0, nl), dot(n0, nr)), min(dot(n0, nu), dot(n0, nd)));\n\tedge = max(edge, smoothstep(0.28, 0.5, crease) * step(d0, 999.0));\n\tedge *= 1.0 - smoothstep(70.0, 190.0, d0);\n\tALBEDO = ink;\n\tALPHA = edge * 0.92;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s6"]
+shader = SubResource("s5")
+render_priority = 100
+
+[sub_resource type="QuadMesh" id="s7"]
+size = Vector2(2, 2)
+material = SubResource("s6")
+
+[sub_resource type="Shader" id="s8"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tvec2 pattern = uv * vec2(1.2, 2.2);\n\tvec2 brick = pattern + vec2(floor(pattern.y) * 0.5, 0.0);\n\tvec2 grid = abs(fract(brick) - 0.5);\n\tfloat edge = clamp(dist * 0.005, 0.006, 0.24);\n\tfloat seam = smoothstep(0.48 - edge, 0.5 + edge, max(grid.x, grid.y));\n\tfloat fine = 1.0 - smoothstep(12.0, 37.0, dist);\n\tpaint *= 0.995 + (hash(floor(brick)) - 0.5) * 0.098 - 0.25 * seam * fine\n\t\t+ 0.041 * fine * smoothstep(0.41, 0.48, max(grid.x, grid.y));\n\tpaint *= 1.0 - 0.14 * (1.0 - smoothstep(0.06, 0.61, world.y)) * (abs(wn.y) > 0.75 ? 0.0 : 1.0);\n\tALBEDO = lin(paint);\n\tROUGHNESS = 0.86;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s9"]
+shader = SubResource("s8")
+
+[sub_resource type="Shader" id="s10"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nuniform sampler2D azulejo : source_color, filter_linear_mipmap, repeat_enable;\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tALBEDO = texture(azulejo, uv * 1.75).rgb;\n\tROUGHNESS = 0.42;\n\tSPECULAR = 0.55;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s11"]
+shader = SubResource("s10")
+shader_parameter/azulejo = ExtResource("e2")
+
+[sub_resource type="Shader" id="s12"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tpaint *= 0.87 + 0.24 * max(0.0, wn.y) + 0.14 * max(0.0, wn.x);\n\tALBEDO = lin(paint);\n\tROUGHNESS = 0.3;\n\tSPECULAR = 0.8;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s13"]
+shader = SubResource("s12")
+
+[sub_resource type="Shader" id="s14"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tvec3 ray = normalize((INV_VIEW_MATRIX * vec4(reflect(-normalize(VIEW), NORMAL), 0.0)).xyz);\n\tpaint = mix(paint * 0.58, vec3(0.44, 0.88, 1.0), smoothstep(-0.45, 0.78, ray.y) * 0.78);\n\tpaint += 0.16 * smoothstep(0.91, 0.94, sin(uv.y * 2.18 - uv.x * 0.74 + ray.z * 2.0));\n\tALBEDO = lin(paint);\n\tROUGHNESS = 0.06;\n\tSPECULAR = 1.0;\n\tMETALLIC = 0.2;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s15"]
+shader = SubResource("s14")
+
+[sub_resource type="Shader" id="s16"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tpaint *= 0.91 + 0.1 * hash(floor(uv * 14.0)) + 0.08 * sin(uv.y * 38.0);\n\tALBEDO = lin(paint);\n\tROUGHNESS = 0.8;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s17"]
+shader = SubResource("s16")
+
+[sub_resource type="Shader" id="s18"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid vertex() {\n\tvec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tfloat wind = TIME * 3.7 + w.x * 1.72 - w.z * 0.78 - w.y * 2.7;\n\tVERTEX += vec3(0.04, 0.063, -0.096) * sin(wind);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tpaint *= 0.87 + 0.24 * max(0.0, wn.y) + 0.14 * max(0.0, wn.x);\n\tALBEDO = lin(paint);\n\tROUGHNESS = 0.55;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s19"]
+shader = SubResource("s18")
+
+[sub_resource type="Shader" id="s20"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid vertex() {\n\tvec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tfloat wind = TIME * 1.92 + w.x * 1.42 - w.z * 0.85;\n\tVERTEX.x += 0.033 * sin(wind) * max(0.36, VERTEX.y - 0.25);\n\tVERTEX.y += 0.041 * cos(wind + VERTEX.x * 1.96);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tALBEDO = lin(paint);\n\tROUGHNESS = 0.75;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s21"]
+shader = SubResource("s20")
+
+[sub_resource type="Shader" id="s22"]
+code = "shader_type spatial;\nrender_mode cull_disabled, shadows_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tfloat near = 1.0 - smoothstep(8.0, 45.0, dist);\n\tfloat ripple = near * (sin(world.x * 2.0 + TIME) + sin(-world.z * 5.0 - TIME * 1.6 + sin(world.x * 1.4)));\n\tfloat sparkle = smoothstep(1.77, 1.94, ripple);\n\tpaint = mix(vec3(0.033, 0.43, 0.59), vec3(0.24, 0.87, 0.87), 0.48 + 0.23 * ripple) + 0.59 * sparkle;\n\tALBEDO = lin(paint);\n\tALPHA = 0.9;\n\tROUGHNESS = 0.9;\n\tSPECULAR = 0.0;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s23"]
+shader = SubResource("s22")
+
+[sub_resource type="Shader" id="s24"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tvec3 base = lin(paint);\n\tALBEDO = base * 0.4;\n\tEMISSION = base * (1.1 + 0.1 * sin(TIME * 4.2 + world.y * 3.8));\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s25"]
+shader = SubResource("s24")
+
+[sub_resource type="Shader" id="s26"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nuniform sampler2D murals : source_color, filter_linear_mipmap, repeat_disable;\nuniform vec2 cell = vec2(0.25, 0.25);\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tALBEDO = texture(murals, cell + UV * 0.242).rgb;\n\tROUGHNESS = 0.7;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s27"]
+shader = SubResource("s26")
+shader_parameter/murals = ExtResource("e3")
+shader_parameter/cell = Vector2(0.25, 0.25)
+
+[sub_resource type="ShaderMaterial" id="s28"]
+shader = SubResource("s26")
+shader_parameter/murals = ExtResource("e3")
+shader_parameter/cell = Vector2(0.75, 0.25)
+
+[sub_resource type="ShaderMaterial" id="s29"]
+shader = SubResource("s26")
+shader_parameter/murals = ExtResource("e3")
+shader_parameter/cell = Vector2(0.25, 0.75)
+
+[sub_resource type="ShaderMaterial" id="s30"]
+shader = SubResource("s26")
+shader_parameter/murals = ExtResource("e3")
+shader_parameter/cell = Vector2(0.75, 0.75)
+
+[sub_resource type="Shader" id="s31"]
+code = "shader_type spatial;\nrender_mode cull_disabled;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nvec3 lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }\n// The face normal always turns toward the eye, so it does not depend on how a mesh is wound.\nvec3 flat_normal(vec3 view_position) {\n\tvec3 n = normalize(cross(dFdx(view_position), dFdy(view_position)));\n\treturn dot(n, view_position) > 0.0 ? -n : n;\n}\nfloat value(vec2 p) {\n\tvec2 i = floor(p);\n\tvec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\n// Hand painted unevenness in surface metres: a broad wash and a finer tooth.\nfloat wash(vec2 uv) { return 0.6 * value(uv * 0.9) + 0.4 * value(uv * 3.7 + 17.0); }\nfloat plate(float v, float edge, float width) { return smoothstep(edge - width, edge + width, v); }\n// Three printed bands: shade, half tone and sun. Shadows from the engine still cut them.\nvoid light() {\n\tfloat l = dot(NORMAL, LIGHT);\n\tfloat w = clamp(0.58 * fwidth(l), 0.008, 0.075);\n\tfloat band = 0.29 * plate(l, -0.24, w) + 0.50 * plate(l, 0.135, w) + 0.21 * plate(l, 0.61, w);\n\tDIFFUSE_LIGHT += band * ATTENUATION * LIGHT_COLOR / PI;\n}\nvec2 surface_uv(vec3 p, vec3 n) {\n\tif (abs(n.y) > 0.75) { return vec2(p.x, -p.z); }\n\treturn vec2(abs(n.z) > abs(n.x) ? p.x : -p.z, p.y);\n}\nvoid fragment() {\n\tNORMAL = flat_normal(VERTEX);\n\tvec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tvec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);\n\tvec2 uv = surface_uv(world, wn);\n\tfloat dist = length(VERTEX);\n\tvec3 paint = COLOR.rgb * (0.9 + 0.2 * wash(uv));\n\tALBEDO = lin(paint);\n\tROUGHNESS = 0.8;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="s32"]
+shader = SubResource("s31")
+
+[sub_resource type="BoxShape3D" id="s33"]
+size = Vector3(4, 14.3, 4.6)
+
+[sub_resource type="BoxShape3D" id="s34"]
+size = Vector3(4, 14.3, 4.6)
+
+[sub_resource type="BoxShape3D" id="s35"]
+size = Vector3(0.8, 3.7, 4.4)
+
+[sub_resource type="BoxShape3D" id="s36"]
+size = Vector3(0.8, 3.7, 4.4)
+
+[sub_resource type="BoxShape3D" id="s37"]
+size = Vector3(12.8, 1, 4.6)
+
+[sub_resource type="ConvexPolygonShape3D" id="s38"]
+points = PackedVector3Array(-6.66, 0.0, -11.7, -6.66, 0.0, -2.3, -6.66, 4.7, -2.3, -3.14, 0.0, -11.7, -3.14, 0.0, -2.3, -3.14, 4.7, -2.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="s39"]
+points = PackedVector3Array(-6.66, 0.0, 11.7, -6.66, 0.0, 2.3, -6.66, 4.7, 2.3, -3.14, 0.0, 11.7, -3.14, 0.0, 2.3, -3.14, 4.7, 2.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="s40"]
+points = PackedVector3Array(3.14, 0.0, -11.7, 3.14, 0.0, -2.3, 3.14, 4.7, -2.3, 6.66, 0.0, -11.7, 6.66, 0.0, -2.3, 6.66, 4.7, -2.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="s41"]
+points = PackedVector3Array(3.14, 0.0, 11.7, 3.14, 0.0, 2.3, 3.14, 4.7, 2.3, 6.66, 0.0, 11.7, 6.66, 0.0, 2.3, 6.66, 4.7, 2.3)
+
+[sub_resource type="BoxShape3D" id="s42"]
+size = Vector3(5.2, 8.1, 6.6)
+
+[sub_resource type="BoxShape3D" id="s43"]
+size = Vector3(5.2, 8.1, 6.6)
+
+[sub_resource type="BoxShape3D" id="s44"]
+size = Vector3(5.2, 8.1, 6.6)
+
+[sub_resource type="BoxShape3D" id="s45"]
+size = Vector3(5.2, 8.1, 6.6)
+
+[sub_resource type="BoxShape3D" id="s46"]
+size = Vector3(3.3, 3.1, 5.2)
+
+[sub_resource type="BoxShape3D" id="s47"]
+size = Vector3(3.3, 3.1, 5.2)
+
+[sub_resource type="BoxShape3D" id="s48"]
+size = Vector3(3.3, 3.1, 5.2)
+
+[sub_resource type="BoxShape3D" id="s49"]
+size = Vector3(3.3, 3.1, 5.2)
+
+[sub_resource type="BoxShape3D" id="s50"]
+size = Vector3(4.2, 5.5, 12.6)
+
+[sub_resource type="BoxShape3D" id="s51"]
+size = Vector3(4.1, 3.5, 6)
+
+[sub_resource type="BoxShape3D" id="s52"]
+size = Vector3(4.1, 3.5, 6)
+
+[sub_resource type="BoxShape3D" id="s53"]
+size = Vector3(2.9, 1.8, 1.9)
+
+[sub_resource type="BoxShape3D" id="s54"]
+size = Vector3(2.9, 1.8, 1.9)
+
+[sub_resource type="BoxShape3D" id="s55"]
+size = Vector3(2.9, 1.8, 3.2)
+
+[sub_resource type="BoxShape3D" id="s56"]
+size = Vector3(2.9, 1.8, 3.2)
+
+[sub_resource type="BoxShape3D" id="s57"]
+size = Vector3(3.1, 1.7, 2.7)
+
+[sub_resource type="BoxShape3D" id="s58"]
+size = Vector3(3.1, 1.7, 2.7)
+
+[sub_resource type="BoxShape3D" id="s59"]
+size = Vector3(5.5, 3.2, 8.2)
+
+[sub_resource type="BoxShape3D" id="s60"]
+size = Vector3(3.2, 2.7, 3.9)
+
+[sub_resource type="BoxShape3D" id="s61"]
+size = Vector3(3.2, 2.7, 3.9)
+
+[sub_resource type="BoxShape3D" id="s62"]
+size = Vector3(2.8, 1.5, 2.4)
+
+[sub_resource type="BoxShape3D" id="s63"]
+size = Vector3(2.8, 1.5, 2.4)
+
+[sub_resource type="BoxShape3D" id="s64"]
+size = Vector3(5.3, 4.1, 5.7)
+
+[sub_resource type="BoxShape3D" id="s65"]
+size = Vector3(5.3, 4.1, 5.7)
+
+[sub_resource type="BoxShape3D" id="s66"]
+size = Vector3(3.3, 1.5, 2.7)
+
+[sub_resource type="BoxShape3D" id="s67"]
+size = Vector3(3.3, 1.5, 2.7)
+
+[sub_resource type="BoxShape3D" id="s68"]
+size = Vector3(11.4, 4.1, 2.4)
+
+[sub_resource type="BoxShape3D" id="s69"]
+size = Vector3(11.4, 4.1, 2.4)
+
+[sub_resource type="BoxShape3D" id="s70"]
+size = Vector3(5.8, 5.8, 5.5)
+
+[sub_resource type="BoxShape3D" id="s71"]
+size = Vector3(5.8, 5.8, 5.5)
+
+[sub_resource type="BoxShape3D" id="s72"]
+size = Vector3(5.8, 5.8, 5.5)
+
+[sub_resource type="BoxShape3D" id="s73"]
+size = Vector3(5.8, 5.8, 5.5)
+
+[sub_resource type="BoxShape3D" id="s74"]
+size = Vector3(4.9, 3.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="s75"]
+size = Vector3(4.9, 3.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="s76"]
+size = Vector3(4.9, 3.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="s77"]
+size = Vector3(4.9, 3.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="s78"]
+size = Vector3(0.5, 1.2, 79)
+
+[sub_resource type="BoxShape3D" id="s79"]
+size = Vector3(0.5, 1.2, 79)
+
+[sub_resource type="BoxShape3D" id="s80"]
+size = Vector3(52, 1.2, 0.5)
+
+[sub_resource type="BoxShape3D" id="s81"]
+size = Vector3(52, 1.2, 0.5)
+
+[sub_resource type="BoxShape3D" id="s82"]
+size = Vector3(120, 2, 160)
+
+[sub_resource type="BoxShape3D" id="s83"]
+size = Vector3(2, 30, 82)
+
+[sub_resource type="BoxShape3D" id="s84"]
+size = Vector3(2, 30, 82)
+
+[sub_resource type="BoxShape3D" id="s85"]
+size = Vector3(56, 30, 2)
+
+[sub_resource type="BoxShape3D" id="s86"]
+size = Vector3(56, 30, 2)
+
+[sub_resource type="SphereShape3D" id="s87"]
+radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="s88"]
+albedo_color = Color(0.6, 1, 0.95, 1)
+roughness = 0.8
+metallic = 0.0
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="s89"]
+material = SubResource("s88")
+size = Vector3(0.045, 0.045, 1)
+
+[sub_resource type="StandardMaterial3D" id="s90"]
+albedo_color = Color(1, 0.55, 0.12, 1)
+roughness = 0.4
+metallic = 0.0
+emission_enabled = true
+emission = Color(1, 0.55, 0.12, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="s91"]
+material = SubResource("s90")
+size = Vector3(0.14, 0.14, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="s92"]
+albedo_color = Color(0.2, 1, 0.4, 1)
+roughness = 0.4
+metallic = 0.0
+emission_enabled = true
+emission = Color(0.2, 1, 0.4, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="s93"]
+albedo_color = Color(1, 0.75, 0.15, 1)
+roughness = 0.4
+metallic = 0.0
+emission_enabled = true
+emission = Color(1, 0.75, 0.15, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="s94"]
+material = SubResource("s92")
+size = Vector3(0.6, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="s95"]
+material = SubResource("s92")
+size = Vector3(0.2, 0.6, 0.2)
+
+[sub_resource type="BoxMesh" id="s96"]
+material = SubResource("s93")
+size = Vector3(0.12, 0.5, 0.12)
+
+[sub_resource type="BoxMesh" id="s97"]
+material = SubResource("s93")
+size = Vector3(0.12, 0.5, 0.12)
+
+[sub_resource type="BoxMesh" id="s98"]
+material = SubResource("s93")
+size = Vector3(0.12, 0.5, 0.12)
+
+[sub_resource type="BoxMesh" id="s99"]
+material = SubResource("s92")
+size = Vector3(0.6, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="s100"]
+material = SubResource("s92")
+size = Vector3(0.2, 0.6, 0.2)
+
+[sub_resource type="BoxMesh" id="s101"]
+material = SubResource("s93")
+size = Vector3(0.12, 0.5, 0.12)
+
+[sub_resource type="BoxMesh" id="s102"]
+material = SubResource("s93")
+size = Vector3(0.12, 0.5, 0.12)
+
+[sub_resource type="BoxMesh" id="s103"]
+material = SubResource("s93")
+size = Vector3(0.12, 0.5, 0.12)
+
+[sub_resource type="BoxMesh" id="s104"]
+material = SubResource("s92")
+size = Vector3(0.6, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="s105"]
+material = SubResource("s92")
+size = Vector3(0.2, 0.6, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="s106"]
+albedo_color = Color(1, 1, 1, 1)
+shading_mode = 0
+transparency = 1
+vertex_color_use_as_albedo = true
+cull_mode = 2
+
+[sub_resource type="BoxMesh" id="s107"]
+material = SubResource("s106")
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="Gradient" id="s108"]
+colors = PackedColorArray(1.0, 0.78, 0.3, 1.0, 1.0, 0.3, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s109"]
+colors = PackedColorArray(1.0, 0.78, 0.3, 1.0, 1.0, 0.3, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s110"]
+colors = PackedColorArray(1.0, 0.78, 0.3, 1.0, 1.0, 0.3, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s111"]
+colors = PackedColorArray(1.0, 0.78, 0.3, 1.0, 1.0, 0.3, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s112"]
+colors = PackedColorArray(1.0, 0.78, 0.3, 1.0, 1.0, 0.3, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s113"]
+colors = PackedColorArray(1.0, 0.78, 0.3, 1.0, 1.0, 0.3, 0.05, 0.0)
+
+[sub_resource type="BoxMesh" id="s114"]
+material = SubResource("s106")
+size = Vector3(0.06, 0.06, 0.06)
+
+[sub_resource type="Gradient" id="s115"]
+colors = PackedColorArray(1.0, 0.45, 0.2, 1.0, 0.8, 0.05, 0.02, 0.0)
+
+[sub_resource type="Gradient" id="s116"]
+colors = PackedColorArray(1.0, 0.45, 0.2, 1.0, 0.8, 0.05, 0.02, 0.0)
+
+[sub_resource type="Gradient" id="s117"]
+colors = PackedColorArray(1.0, 0.45, 0.2, 1.0, 0.8, 0.05, 0.02, 0.0)
+
+[sub_resource type="Gradient" id="s118"]
+colors = PackedColorArray(1.0, 0.45, 0.2, 1.0, 0.8, 0.05, 0.02, 0.0)
+
+[sub_resource type="Gradient" id="s119"]
+colors = PackedColorArray(1.0, 0.45, 0.2, 1.0, 0.8, 0.05, 0.02, 0.0)
+
+[sub_resource type="Gradient" id="s120"]
+colors = PackedColorArray(1.0, 0.45, 0.2, 1.0, 0.8, 0.05, 0.02, 0.0)
+
+[sub_resource type="SphereMesh" id="s121"]
+material = SubResource("s106")
+radius = 0.04
+height = 0.08
+
+[sub_resource type="Gradient" id="s122"]
+colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.1, 0.0)
+
+[sub_resource type="Gradient" id="s123"]
+colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.1, 0.0)
+
+[sub_resource type="Gradient" id="s124"]
+colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.1, 0.0)
+
+[sub_resource type="Gradient" id="s125"]
+colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.1, 0.0)
+
+[sub_resource type="Gradient" id="s126"]
+colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.1, 0.0)
+
+[sub_resource type="Gradient" id="s127"]
+colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.1, 0.0)
+
+[sub_resource type="SphereMesh" id="s128"]
+material = SubResource("s106")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="Gradient" id="s129"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.55, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s130"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.55, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s131"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.55, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s132"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.55, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s133"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.55, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s134"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.55, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="SphereMesh" id="s135"]
+material = SubResource("s106")
+radius = 0.18
+height = 0.36
+
+[sub_resource type="Gradient" id="s136"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.6, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s137"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.6, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s138"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.6, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s139"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.6, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s140"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.6, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="Gradient" id="s141"]
+colors = PackedColorArray(0.86, 0.72, 0.54, 0.6, 0.86, 0.72, 0.54, 0.0)
+
+[sub_resource type="BoxMesh" id="s142"]
+material = SubResource("s106")
+size = Vector3(0.09, 0.09, 0.09)
+
+[sub_resource type="Gradient" id="s143"]
+colors = PackedColorArray(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s144"]
+colors = PackedColorArray(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s145"]
+colors = PackedColorArray(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s146"]
+colors = PackedColorArray(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s147"]
+colors = PackedColorArray(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s148"]
+colors = PackedColorArray(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
+
+[sub_resource type="SphereMesh" id="s149"]
+material = SubResource("s106")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="Gradient" id="s150"]
+colors = PackedColorArray(0.75, 0.9, 1.0, 0.9, 0.75, 0.9, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s151"]
+colors = PackedColorArray(0.75, 0.9, 1.0, 0.9, 0.75, 0.9, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s152"]
+colors = PackedColorArray(0.75, 0.9, 1.0, 0.9, 0.75, 0.9, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s153"]
+colors = PackedColorArray(0.75, 0.9, 1.0, 0.9, 0.75, 0.9, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s154"]
+colors = PackedColorArray(0.75, 0.9, 1.0, 0.9, 0.75, 0.9, 1.0, 0.0)
+
+[sub_resource type="Gradient" id="s155"]
+colors = PackedColorArray(0.75, 0.9, 1.0, 0.9, 0.75, 0.9, 1.0, 0.0)
+
+[sub_resource type="BoxMesh" id="s156"]
+material = SubResource("s106")
+size = Vector3(0.14, 0.14, 0.14)
+
+[sub_resource type="Gradient" id="s157"]
+colors = PackedColorArray(1.0, 0.7, 0.2, 1.0, 1.0, 0.25, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s158"]
+colors = PackedColorArray(1.0, 0.7, 0.2, 1.0, 1.0, 0.25, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s159"]
+colors = PackedColorArray(1.0, 0.7, 0.2, 1.0, 1.0, 0.25, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s160"]
+colors = PackedColorArray(1.0, 0.7, 0.2, 1.0, 1.0, 0.25, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s161"]
+colors = PackedColorArray(1.0, 0.7, 0.2, 1.0, 1.0, 0.25, 0.05, 0.0)
+
+[sub_resource type="Gradient" id="s162"]
+colors = PackedColorArray(1.0, 0.7, 0.2, 1.0, 1.0, 0.25, 0.05, 0.0)
+
+[sub_resource type="CapsuleShape3D" id="s163"]
+radius = 0.36
+height = 1.85
+
+[sub_resource type="StandardMaterial3D" id="s164"]
+albedo_color = Color(0.7, 1, 0.95, 1)
+roughness = 0.8
+metallic = 0.0
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="s165"]
+radius = 0.028
+height = 0.056
+material = SubResource("s164")
+
+[sub_resource type="StyleBoxFlat" id="s166"]
+bg_color = Color(0.07, 0.08, 0.1, 0.9)
+border_color = Color(0.02, 0.02, 0.03, 1)
+skew = Vector2(0.22, 0)
+anti_aliasing = true
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="FontVariation" id="s167"]
+variation_embolden = 0.9
+variation_transform = Transform2D(0.92, 0, -0.22, 1, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="s168"]
+bg_color = Color(0.1, 0.1, 0.12, 0.92)
+border_color = Color(0.02, 0.02, 0.03, 1)
+skew = Vector2(0.22, 0)
+anti_aliasing = true
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="s169"]
+bg_color = Color(0.93, 0.13, 0.1, 1)
+border_color = Color(0.02, 0.02, 0.03, 1)
+skew = Vector2(0.22, 0)
+anti_aliasing = true
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+
+[sub_resource type="StyleBoxFlat" id="s170"]
+bg_color = Color(0.07, 0.08, 0.1, 0.9)
+border_color = Color(0.02, 0.02, 0.03, 1)
+skew = Vector2(0.22, 0)
+anti_aliasing = true
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="s171"]
+bg_color = Color(0.07, 0.08, 0.1, 0.9)
+border_color = Color(0.02, 0.02, 0.03, 1)
+skew = Vector2(0.22, 0)
+anti_aliasing = true
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="s172"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(1, 0.84, 0.1, 1)
+anti_aliasing = true
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="s173"]
+bg_color = Color(0.07, 0.08, 0.1, 0.55)
+border_color = Color(1, 0.84, 0.1, 1)
+anti_aliasing = true
+corner_detail = 24
+corner_radius_top_left = 10000
+corner_radius_top_right = 10000
+corner_radius_bottom_left = 10000
+corner_radius_bottom_right = 10000
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+shadow_color = Color(0, 0, 0, 0.7)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="s174"]
+bg_color = Color(1, 0.84, 0.1, 0.95)
+border_color = Color(0.02, 0.02, 0.03, 1)
+anti_aliasing = true
+corner_detail = 24
+corner_radius_top_left = 10000
+corner_radius_top_right = 10000
+corner_radius_bottom_left = 10000
+corner_radius_bottom_right = 10000
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="s175"]
+bg_color = Color(1, 1, 0.9, 1)
+border_color = Color(0.02, 0.02, 0.03, 1)
+anti_aliasing = true
+corner_detail = 24
+corner_radius_top_left = 10000
+corner_radius_top_right = 10000
+corner_radius_bottom_left = 10000
+corner_radius_bottom_right = 10000
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="s176"]
+bg_color = Color(0.07, 0.08, 0.1, 0.55)
+border_color = Color(0.93, 0.13, 0.1, 1)
+anti_aliasing = true
+corner_detail = 24
+corner_radius_top_left = 10000
+corner_radius_top_right = 10000
+corner_radius_bottom_left = 10000
+corner_radius_bottom_right = 10000
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+shadow_color = Color(0, 0, 0, 0.7)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="s177"]
+bg_color = Color(0.93, 0.13, 0.1, 0.95)
+border_color = Color(0.02, 0.02, 0.03, 1)
+anti_aliasing = true
+corner_detail = 24
+corner_radius_top_left = 10000
+corner_radius_top_right = 10000
+corner_radius_bottom_left = 10000
+corner_radius_bottom_right = 10000
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="s178"]
+bg_color = Color(1, 1, 0.9, 1)
+border_color = Color(0.02, 0.02, 0.03, 1)
+anti_aliasing = true
+corner_detail = 24
+corner_radius_top_left = 10000
+corner_radius_top_right = 10000
+corner_radius_bottom_left = 10000
+corner_radius_bottom_right = 10000
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="Gradient" id="s179"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.07, 0.08, 0.1, 0.78, 0.07, 0.08, 0.1, 0.78, 1.0, 0.84, 0.1, 1.0, 1.0, 0.84, 0.1, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s180"]
+gradient = SubResource("s179")
+width = 108
+height = 108
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s181"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(1.0, 0.84, 0.1, 0.92, 1.0, 0.84, 0.1, 0.92, 0.97, 0.96, 0.92, 1.0, 0.97, 0.96, 0.92, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s182"]
+gradient = SubResource("s181")
+width = 108
+height = 108
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s183"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.07, 0.08, 0.1, 0.78, 0.07, 0.08, 0.1, 0.78, 0.1, 0.82, 0.97, 1.0, 0.1, 0.82, 0.97, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s184"]
+gradient = SubResource("s183")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s185"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.1, 0.82, 0.97, 0.92, 0.1, 0.82, 0.97, 0.92, 0.97, 0.96, 0.92, 1.0, 0.97, 0.96, 0.92, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s186"]
+gradient = SubResource("s185")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s187"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.07, 0.08, 0.1, 0.78, 0.07, 0.08, 0.1, 0.78, 0.97, 0.96, 0.92, 1.0, 0.97, 0.96, 0.92, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s188"]
+gradient = SubResource("s187")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s189"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.97, 0.96, 0.92, 0.92, 0.97, 0.96, 0.92, 0.92, 0.97, 0.96, 0.92, 1.0, 0.97, 0.96, 0.92, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s190"]
+gradient = SubResource("s189")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s191"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.07, 0.08, 0.1, 0.78, 0.07, 0.08, 0.1, 0.78, 0.7, 0.7, 0.68, 1.0, 0.7, 0.7, 0.68, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s192"]
+gradient = SubResource("s191")
+width = 88
+height = 88
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s193"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.7, 0.7, 0.68, 0.92, 0.7, 0.7, 0.68, 0.92, 0.97, 0.96, 0.92, 1.0, 0.97, 0.96, 0.92, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s194"]
+gradient = SubResource("s193")
+width = 88
+height = 88
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s195"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.07, 0.08, 0.1, 0.78, 0.07, 0.08, 0.1, 0.78, 0.7, 0.7, 0.68, 1.0, 0.7, 0.7, 0.68, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s196"]
+gradient = SubResource("s195")
+width = 88
+height = 88
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="s197"]
+offsets = PackedFloat32Array(0.0, 0.7, 0.705, 0.83, 0.835, 0.96, 0.965)
+colors = PackedColorArray(0.7, 0.7, 0.68, 0.92, 0.7, 0.7, 0.68, 0.92, 0.97, 0.96, 0.92, 1.0, 0.97, 0.96, 0.92, 1.0, 0.02, 0.02, 0.03, 1.0, 0.02, 0.02, 0.03, 1.0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="s198"]
+gradient = SubResource("s197")
+width = 88
+height = 88
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Main" type="Entity3D"]
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("s4")
+
+[node name="Ink" type="MeshInstance3D" parent="."]
+mesh = SubResource("s7")
+extra_cull_margin = 16384.0
+cast_shadow = 0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.0
+shadow_enabled = true
+directional_shadow_mode = 2
+directional_shadow_max_distance = 120.0
+transform = Transform3D(0.56921, 0.596481, -0.565871, 0, 0.688247, 0.725476, 0.822192, -0.412948, 0.391757, -23.4, 30, 16.2)
+
+[node name="Fill" type="DirectionalLight3D" parent="."]
+light_color = Color(0.58, 0.7, 0.95, 1)
+light_energy = 0.5
+transform = Transform3D(-0.668965, -0.258939, 0.696733, 0, 0.937358, 0.348367, -0.743294, 0.233045, -0.62706, 20, 10, -18)
+
+[node name="Map" instance=ExtResource("e4") parent="."]
+surface_material_override/0 = SubResource("s9")
+surface_material_override/1 = SubResource("s11")
+surface_material_override/2 = SubResource("s13")
+surface_material_override/3 = SubResource("s15")
+surface_material_override/4 = SubResource("s17")
+surface_material_override/5 = SubResource("s19")
+surface_material_override/6 = SubResource("s21")
+surface_material_override/7 = SubResource("s23")
+surface_material_override/8 = SubResource("s25")
+surface_material_override/9 = SubResource("s27")
+surface_material_override/10 = SubResource("s28")
+surface_material_override/11 = SubResource("s29")
+surface_material_override/12 = SubResource("s30")
+surface_material_override/13 = SubResource("s32")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="Block 1" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 7.15, 0)
+shape = SubResource("s33")
+
+[node name="Block 2" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 7.15, 0)
+shape = SubResource("s34")
+
+[node name="Block 3" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.85, 0)
+shape = SubResource("s35")
+
+[node name="Block 4" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.85, 0)
+shape = SubResource("s36")
+
+[node name="Block 5" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+shape = SubResource("s37")
+
+[node name="Block 6" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("s38")
+
+[node name="Block 7" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("s39")
+
+[node name="Block 8" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("s40")
+
+[node name="Block 9" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("s41")
+
+[node name="Block 10" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 4.05, -18.5)
+shape = SubResource("s42")
+
+[node name="Block 11" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 4.05, 18.5)
+shape = SubResource("s43")
+
+[node name="Block 12" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 4.05, -18.5)
+shape = SubResource("s44")
+
+[node name="Block 13" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 4.05, 18.5)
+shape = SubResource("s45")
+
+[node name="Block 14" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 1.55, -7.2)
+shape = SubResource("s46")
+
+[node name="Block 15" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 1.55, 7.2)
+shape = SubResource("s47")
+
+[node name="Block 16" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 1.55, -7.2)
+shape = SubResource("s48")
+
+[node name="Block 17" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 1.55, 7.2)
+shape = SubResource("s49")
+
+[node name="Block 18" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.7, 2.75, 0)
+shape = SubResource("s50")
+
+[node name="Block 19" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.95, 1.75, -19.9)
+shape = SubResource("s51")
+
+[node name="Block 20" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.95, 1.75, 19.9)
+shape = SubResource("s52")
+
+[node name="Block 21" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.65, 0.9, -11.35)
+shape = SubResource("s53")
+
+[node name="Block 22" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.65, 0.9, 11.35)
+shape = SubResource("s54")
+
+[node name="Block 23" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.65, 0.9, -5.1)
+shape = SubResource("s55")
+
+[node name="Block 24" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.65, 0.9, 5.1)
+shape = SubResource("s56")
+
+[node name="Block 25" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.05, 0.85, -19.85)
+shape = SubResource("s57")
+
+[node name="Block 26" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.05, 0.85, 19.85)
+shape = SubResource("s58")
+
+[node name="Block 27" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.25, 1.6, 0)
+shape = SubResource("s59")
+
+[node name="Block 28" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 1.35, -6.35)
+shape = SubResource("s60")
+
+[node name="Block 29" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 1.35, 6.35)
+shape = SubResource("s61")
+
+[node name="Block 30" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 0.75, -10.5)
+shape = SubResource("s62")
+
+[node name="Block 31" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 0.75, 10.5)
+shape = SubResource("s63")
+
+[node name="Block 32" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.35, 2.05, -19.65)
+shape = SubResource("s64")
+
+[node name="Block 33" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.35, 2.05, 19.65)
+shape = SubResource("s65")
+
+[node name="Block 34" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0.75, -19.75)
+shape = SubResource("s66")
+
+[node name="Block 35" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0.75, 19.75)
+shape = SubResource("s67")
+
+[node name="Block 36" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, -29.8)
+shape = SubResource("s68")
+
+[node name="Block 37" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 29.8)
+shape = SubResource("s69")
+
+[node name="Block 38" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 2.9, -29.65)
+shape = SubResource("s70")
+
+[node name="Block 39" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 2.9, 29.65)
+shape = SubResource("s71")
+
+[node name="Block 40" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.9, -29.65)
+shape = SubResource("s72")
+
+[node name="Block 41" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.9, 29.65)
+shape = SubResource("s73")
+
+[node name="Block 42" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 1.75, -29.3)
+shape = SubResource("s74")
+
+[node name="Block 43" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 1.75, 29.3)
+shape = SubResource("s75")
+
+[node name="Block 44" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.75, 1.75, -29.3)
+shape = SubResource("s76")
+
+[node name="Block 45" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.75, 1.75, 29.3)
+shape = SubResource("s77")
+
+[node name="Block 46" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.25, 0.6, 0)
+shape = SubResource("s78")
+
+[node name="Block 47" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.25, 0.6, 0)
+shape = SubResource("s79")
+
+[node name="Block 48" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -39.25)
+shape = SubResource("s80")
+
+[node name="Block 49" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 39.25)
+shape = SubResource("s81")
+
+[node name="Ground" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("s82")
+
+[node name="Edge 0" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 15, 0)
+shape = SubResource("s83")
+
+[node name="Edge 1" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 15, 0)
+shape = SubResource("s84")
+
+[node name="Edge 2" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 40)
+shape = SubResource("s85")
+
+[node name="Edge 3" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, -40)
+shape = SubResource("s86")
+
+[node name="Drones" type="Entity3D" parent="."]
+
+[node name="Drone0" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
+visible = false
+metadata/slot = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone0"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone0"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone0"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone0"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone1" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -30, 0)
+visible = false
+metadata/slot = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone1"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone1"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone1"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone1"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone2" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -30, 0)
+visible = false
+metadata/slot = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone2"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone2"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone2"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone2"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone3" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -30, 0)
+visible = false
+metadata/slot = 3
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone3"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone3"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone3"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone3"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone4" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -30, 0)
+visible = false
+metadata/slot = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone4"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone4"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone4"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone4"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone5" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -30, 0)
+visible = false
+metadata/slot = 5
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone5"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone5"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone5"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone5"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone6" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -30, 0)
+visible = false
+metadata/slot = 6
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone6"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone6"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone6"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone6"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone7" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -30, 0)
+visible = false
+metadata/slot = 7
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone7"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone7"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone7"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone7"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone8" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -30, 0)
+visible = false
+metadata/slot = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone8"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone8"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone8"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone8"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone9" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, -30, 0)
+visible = false
+metadata/slot = 9
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone9"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone9"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone9"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone9"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone10" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -30, 0)
+visible = false
+metadata/slot = 10
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone10"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone10"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone10"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone10"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone11" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -30, 0)
+visible = false
+metadata/slot = 11
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone11"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone11"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone11"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone11"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone12" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -30, 0)
+visible = false
+metadata/slot = 12
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone12"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone12"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone12"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone12"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Drone13" type="StaticBody3D" parent="Drones" groups=["drones"]]
+collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, -30, 0)
+visible = false
+metadata/slot = 13
+
+[node name="Shape" type="CollisionShape3D" parent="Drones/Drone13"]
+shape = SubResource("s87")
+
+[node name="Wasp" type="MeshInstance3D" parent="Drones/Drone13"]
+mesh = ExtResource("e5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Sentry" type="MeshInstance3D" parent="Drones/Drone13"]
+mesh = ExtResource("e6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hauler" type="MeshInstance3D" parent="Drones/Drone13"]
+mesh = ExtResource("e7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+scale = Vector3(1, 1, 1)
+
+[node name="Tracers" type="Entity3D" parent="."]
+
+[node name="Tracer0" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer1" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer2" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer3" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer4" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer5" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer6" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer7" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer8" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Tracer9" type="MeshInstance3D" parent="Tracers"]
+mesh = SubResource("s89")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+cast_shadow = 0
+
+[node name="Bursts" type="Entity3D" parent="."]
+
+[node name="Burst0" type="CPUParticles3D" parent="Bursts"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 36
+lifetime = 0.7
+mesh = SubResource("s91")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+
+[node name="Burst1" type="CPUParticles3D" parent="Bursts"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 36
+lifetime = 0.7
+mesh = SubResource("s91")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+
+[node name="Burst2" type="CPUParticles3D" parent="Bursts"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 36
+lifetime = 0.7
+mesh = SubResource("s91")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+
+[node name="Burst3" type="CPUParticles3D" parent="Bursts"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 36
+lifetime = 0.7
+mesh = SubResource("s91")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+
+[node name="Pickups" type="Entity3D" parent="."]
+
+[node name="Pickup0" type="Entity3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.7, 12)
+
+[node name="Bar0" type="MeshInstance3D" parent="Pickups/Pickup0"]
+mesh = SubResource("s94")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Bar1" type="MeshInstance3D" parent="Pickups/Pickup0"]
+mesh = SubResource("s95")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Pickup1" type="Entity3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.7, -12)
+
+[node name="Round0" type="MeshInstance3D" parent="Pickups/Pickup1"]
+mesh = SubResource("s96")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0, 0)
+
+[node name="Round1" type="MeshInstance3D" parent="Pickups/Pickup1"]
+mesh = SubResource("s97")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Round2" type="MeshInstance3D" parent="Pickups/Pickup1"]
+mesh = SubResource("s98")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0, 0)
+
+[node name="Pickup2" type="Entity3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.7, 15)
+
+[node name="Bar0" type="MeshInstance3D" parent="Pickups/Pickup2"]
+mesh = SubResource("s99")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Bar1" type="MeshInstance3D" parent="Pickups/Pickup2"]
+mesh = SubResource("s100")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Pickup3" type="Entity3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.7, -15)
+
+[node name="Round0" type="MeshInstance3D" parent="Pickups/Pickup3"]
+mesh = SubResource("s101")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0, 0)
+
+[node name="Round1" type="MeshInstance3D" parent="Pickups/Pickup3"]
+mesh = SubResource("s102")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Round2" type="MeshInstance3D" parent="Pickups/Pickup3"]
+mesh = SubResource("s103")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0, 0)
+
+[node name="Pickup4" type="Entity3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
+
+[node name="Bar0" type="MeshInstance3D" parent="Pickups/Pickup4"]
+mesh = SubResource("s104")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Bar1" type="MeshInstance3D" parent="Pickups/Pickup4"]
+mesh = SubResource("s105")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Fx" type="Entity" parent="."]
+
+[node name="Spark" type="Entity" parent="Fx"]
+
+[node name="E0" type="CPUParticles3D" parent="Fx/Spark"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 10
+lifetime = 0.3
+mesh = SubResource("s107")
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, -14, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s108")
+cast_shadow = 0
+
+[node name="E1" type="CPUParticles3D" parent="Fx/Spark"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 10
+lifetime = 0.3
+mesh = SubResource("s107")
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, -14, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s109")
+cast_shadow = 0
+
+[node name="E2" type="CPUParticles3D" parent="Fx/Spark"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 10
+lifetime = 0.3
+mesh = SubResource("s107")
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, -14, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s110")
+cast_shadow = 0
+
+[node name="E3" type="CPUParticles3D" parent="Fx/Spark"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 10
+lifetime = 0.3
+mesh = SubResource("s107")
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, -14, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s111")
+cast_shadow = 0
+
+[node name="E4" type="CPUParticles3D" parent="Fx/Spark"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 10
+lifetime = 0.3
+mesh = SubResource("s107")
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, -14, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s112")
+cast_shadow = 0
+
+[node name="E5" type="CPUParticles3D" parent="Fx/Spark"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 10
+lifetime = 0.3
+mesh = SubResource("s107")
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, -14, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s113")
+cast_shadow = 0
+
+[node name="Hit" type="Entity" parent="Fx"]
+
+[node name="E0" type="CPUParticles3D" parent="Fx/Hit"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.35
+mesh = SubResource("s114")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s115")
+cast_shadow = 0
+
+[node name="E1" type="CPUParticles3D" parent="Fx/Hit"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.35
+mesh = SubResource("s114")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s116")
+cast_shadow = 0
+
+[node name="E2" type="CPUParticles3D" parent="Fx/Hit"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.35
+mesh = SubResource("s114")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s117")
+cast_shadow = 0
+
+[node name="E3" type="CPUParticles3D" parent="Fx/Hit"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.35
+mesh = SubResource("s114")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s118")
+cast_shadow = 0
+
+[node name="E4" type="CPUParticles3D" parent="Fx/Hit"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.35
+mesh = SubResource("s114")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s119")
+cast_shadow = 0
+
+[node name="E5" type="CPUParticles3D" parent="Fx/Hit"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.35
+mesh = SubResource("s114")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s120")
+cast_shadow = 0
+
+[node name="Flash" type="Entity" parent="Fx"]
+
+[node name="E0" type="CPUParticles3D" parent="Fx/Flash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 5
+lifetime = 0.07
+mesh = SubResource("s121")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s122")
+cast_shadow = 0
+
+[node name="E1" type="CPUParticles3D" parent="Fx/Flash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 5
+lifetime = 0.07
+mesh = SubResource("s121")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s123")
+cast_shadow = 0
+
+[node name="E2" type="CPUParticles3D" parent="Fx/Flash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 5
+lifetime = 0.07
+mesh = SubResource("s121")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s124")
+cast_shadow = 0
+
+[node name="E3" type="CPUParticles3D" parent="Fx/Flash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 5
+lifetime = 0.07
+mesh = SubResource("s121")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s125")
+cast_shadow = 0
+
+[node name="E4" type="CPUParticles3D" parent="Fx/Flash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 5
+lifetime = 0.07
+mesh = SubResource("s121")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s126")
+cast_shadow = 0
+
+[node name="E5" type="CPUParticles3D" parent="Fx/Flash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 5
+lifetime = 0.07
+mesh = SubResource("s121")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s127")
+cast_shadow = 0
+
+[node name="Dust" type="Entity" parent="Fx"]
+
+[node name="E0" type="CPUParticles3D" parent="Fx/Dust"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 7
+lifetime = 0.55
+mesh = SubResource("s128")
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+gravity = Vector3(0, 0.4, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s129")
+cast_shadow = 0
+
+[node name="E1" type="CPUParticles3D" parent="Fx/Dust"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 7
+lifetime = 0.55
+mesh = SubResource("s128")
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+gravity = Vector3(0, 0.4, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s130")
+cast_shadow = 0
+
+[node name="E2" type="CPUParticles3D" parent="Fx/Dust"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 7
+lifetime = 0.55
+mesh = SubResource("s128")
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+gravity = Vector3(0, 0.4, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s131")
+cast_shadow = 0
+
+[node name="E3" type="CPUParticles3D" parent="Fx/Dust"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 7
+lifetime = 0.55
+mesh = SubResource("s128")
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+gravity = Vector3(0, 0.4, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s132")
+cast_shadow = 0
+
+[node name="E4" type="CPUParticles3D" parent="Fx/Dust"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 7
+lifetime = 0.55
+mesh = SubResource("s128")
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+gravity = Vector3(0, 0.4, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s133")
+cast_shadow = 0
+
+[node name="E5" type="CPUParticles3D" parent="Fx/Dust"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 7
+lifetime = 0.55
+mesh = SubResource("s128")
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+gravity = Vector3(0, 0.4, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+color_ramp = SubResource("s134")
+cast_shadow = 0
+
+[node name="Puff" type="Entity" parent="Fx"]
+
+[node name="E0" type="CPUParticles3D" parent="Fx/Puff"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.7
+mesh = SubResource("s135")
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.2
+gravity = Vector3(0, 0.2, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.8
+color_ramp = SubResource("s136")
+cast_shadow = 0
+
+[node name="E1" type="CPUParticles3D" parent="Fx/Puff"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.7
+mesh = SubResource("s135")
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.2
+gravity = Vector3(0, 0.2, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.8
+color_ramp = SubResource("s137")
+cast_shadow = 0
+
+[node name="E2" type="CPUParticles3D" parent="Fx/Puff"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.7
+mesh = SubResource("s135")
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.2
+gravity = Vector3(0, 0.2, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.8
+color_ramp = SubResource("s138")
+cast_shadow = 0
+
+[node name="E3" type="CPUParticles3D" parent="Fx/Puff"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.7
+mesh = SubResource("s135")
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.2
+gravity = Vector3(0, 0.2, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.8
+color_ramp = SubResource("s139")
+cast_shadow = 0
+
+[node name="E4" type="CPUParticles3D" parent="Fx/Puff"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.7
+mesh = SubResource("s135")
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.2
+gravity = Vector3(0, 0.2, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.8
+color_ramp = SubResource("s140")
+cast_shadow = 0
+
+[node name="E5" type="CPUParticles3D" parent="Fx/Puff"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.7
+mesh = SubResource("s135")
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.2
+gravity = Vector3(0, 0.2, 0)
+scale_amount_min = 0.7
+scale_amount_max = 1.8
+color_ramp = SubResource("s141")
+cast_shadow = 0
+
+[node name="Chip" type="Entity" parent="Fx"]
+
+[node name="E0" type="CPUParticles3D" parent="Fx/Chip"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.6
+mesh = SubResource("s142")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -16, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color_ramp = SubResource("s143")
+cast_shadow = 0
+
+[node name="E1" type="CPUParticles3D" parent="Fx/Chip"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.6
+mesh = SubResource("s142")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -16, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color_ramp = SubResource("s144")
+cast_shadow = 0
+
+[node name="E2" type="CPUParticles3D" parent="Fx/Chip"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.6
+mesh = SubResource("s142")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -16, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color_ramp = SubResource("s145")
+cast_shadow = 0
+
+[node name="E3" type="CPUParticles3D" parent="Fx/Chip"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.6
+mesh = SubResource("s142")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -16, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color_ramp = SubResource("s146")
+cast_shadow = 0
+
+[node name="E4" type="CPUParticles3D" parent="Fx/Chip"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.6
+mesh = SubResource("s142")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -16, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color_ramp = SubResource("s147")
+cast_shadow = 0
+
+[node name="E5" type="CPUParticles3D" parent="Fx/Chip"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 14
+lifetime = 0.6
+mesh = SubResource("s142")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -16, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color_ramp = SubResource("s148")
+cast_shadow = 0
+
+[node name="Splash" type="Entity" parent="Fx"]
+
+[node name="E0" type="CPUParticles3D" parent="Fx/Splash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.5
+mesh = SubResource("s149")
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s150")
+cast_shadow = 0
+
+[node name="E1" type="CPUParticles3D" parent="Fx/Splash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.5
+mesh = SubResource("s149")
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s151")
+cast_shadow = 0
+
+[node name="E2" type="CPUParticles3D" parent="Fx/Splash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.5
+mesh = SubResource("s149")
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s152")
+cast_shadow = 0
+
+[node name="E3" type="CPUParticles3D" parent="Fx/Splash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.5
+mesh = SubResource("s149")
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s153")
+cast_shadow = 0
+
+[node name="E4" type="CPUParticles3D" parent="Fx/Splash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.5
+mesh = SubResource("s149")
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s154")
+cast_shadow = 0
+
+[node name="E5" type="CPUParticles3D" parent="Fx/Splash"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 12
+lifetime = 0.5
+mesh = SubResource("s149")
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -9, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s155")
+cast_shadow = 0
+
+[node name="Blast" type="Entity" parent="Fx"]
+
+[node name="E0" type="CPUParticles3D" parent="Fx/Blast"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 30
+lifetime = 0.7
+mesh = SubResource("s156")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s157")
+cast_shadow = 0
+
+[node name="E1" type="CPUParticles3D" parent="Fx/Blast"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 30
+lifetime = 0.7
+mesh = SubResource("s156")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s158")
+cast_shadow = 0
+
+[node name="E2" type="CPUParticles3D" parent="Fx/Blast"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 30
+lifetime = 0.7
+mesh = SubResource("s156")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s159")
+cast_shadow = 0
+
+[node name="E3" type="CPUParticles3D" parent="Fx/Blast"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 30
+lifetime = 0.7
+mesh = SubResource("s156")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s160")
+cast_shadow = 0
+
+[node name="E4" type="CPUParticles3D" parent="Fx/Blast"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 30
+lifetime = 0.7
+mesh = SubResource("s156")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s161")
+cast_shadow = 0
+
+[node name="E5" type="CPUParticles3D" parent="Fx/Blast"]
+emitting = false
+one_shot = true
+explosiveness = 0.95
+amount = 30
+lifetime = 0.7
+mesh = SubResource("s156")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -12, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("s162")
+cast_shadow = 0
+
+[node name="Audio" type="Entity" parent="."]
+
+[node name="Shot" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e8")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Scatter" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e9")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Rail" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e10")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Hit" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e11")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Burst" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e12")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Hurt" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e13")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Take" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e14")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Reload" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e15")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Wave" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e16")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Zap" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e17")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Step" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e18")
+volume_db = -13.0
+max_polyphony = 4
+
+[node name="Land" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e19")
+volume_db = -9.0
+max_polyphony = 4
+
+[node name="Ambient" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e20")
+volume_db = -16.0
+max_polyphony = 4
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10)
+
+[node name="Shape" type="CollisionShape3D" parent="Player"]
+shape = SubResource("s163")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+
+[node name="Body" instance=ExtResource("e21") parent="Player"]
+visible = false
+
+[node name="AnimationPlayer" parent="Player/Body"]
+autoplay = "Idle"
+
+[node name="Camera" type="Camera3D" parent="Player"]
+current = true
+fov = 78.0
+far = 400.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Aim" type="RayCast3D" parent="Player/Camera"]
+target_position = Vector3(0, 0, -70)
+collision_mask = 3
+enabled = false
+
+[node name="Blaster" instance=ExtResource("e22") parent="Player/Camera"]
+transform = Transform3D(0.0085, 0, 0, 0, 0.0085, 0, 0, 0, 0.0085, 0.017, -0.012, 0.06)
+
+[node name="Scatter" type="MeshInstance3D" parent="Player/Camera"]
+mesh = ExtResource("e23")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.72)
+visible = false
+cast_shadow = 0
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Rail" type="MeshInstance3D" parent="Player/Camera"]
+mesh = ExtResource("e24")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.72)
+visible = false
+cast_shadow = 0
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Flash" type="OmniLight3D" parent="Player/Camera"]
+visible = false
+light_color = Color(0.6, 1, 0.95, 1)
+light_energy = 2.5
+omni_range = 7.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.065, -0.5)
+
+[node name="Muzzle" type="MeshInstance3D" parent="Player/Camera/Flash"]
+cast_shadow = 0
+mesh = SubResource("s165")
+
+[node name="Boom" type="CameraBoom3D" parent="Player"]
+length = 3.6
+shoulder_offset = Vector2(0.7, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="ChaseCamera" type="Camera3D" parent="Player/Boom"]
+fov = 75.0
+
+[node name="Aim" type="RayCast3D" parent="Player/Boom/ChaseCamera"]
+target_position = Vector3(0, 0, -70)
+collision_mask = 3
+enabled = false
+
+[node name="Views" type="ControllerSwitch3D" parent="Player"]
+default_controller = &"Eyes"
+
+[node name="Eyes" type="FirstPersonController3D" parent="Player/Views"]
+camera = EntityPath("../../Camera")
+height = 1.83333
+walk_speed = 9.4
+sprint_scale = 1.3617
+ground_acceleration = 160.0
+air_acceleration = 34.0
+gravity = 25.0
+jump_speed = 9.9
+coyote_time = 0.0833333
+jump_buffer_time = 0.1
+pitch_limit = 1.54
+look_smoothing = 0.04
+tilt_angle = 0.07
+sprint_fov = 5.0
+
+[node name="Chase" type="ThirdPersonController3D" parent="Player/Views"]
+boom = EntityPath("../../Boom")
+height = 1.83333
+walk_speed = 9.4
+sprint_scale = 1.3617
+ground_acceleration = 160.0
+air_acceleration = 34.0
+gravity = 25.0
+jump_speed = 9.9
+coyote_time = 0.0833333
+jump_buffer_time = 0.1
+pitch_limit = 1.54
+
+[node name="Input" type="DeviceSampler" parent="Player"]
+controller = EntityPath("../Views/Eyes")
+capture_mouse = false
+
+[node name="Touch" type="ScreenSampler" parent="Player"]
+controller = EntityPath("../Views/Eyes")
+move_stick = EntityPath("../../Screen/Move")
+look_stick = EntityPath("../../Screen/Aim")
+look_speed = 5.5
+
+[node name="Sight" type="RayCast3D" parent="."]
+enabled = false
+collision_mask = 1
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="Hurt" type="ColorRect" parent="Screen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.8, 0.02, 0.02, 0)
+mouse_filter = 2
+
+[node name="HealthPlate" type="Panel" parent="Screen"]
+theme_override_styles/panel = SubResource("s166")
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 22
+offset_top = 14
+offset_right = 352
+offset_bottom = 96
+
+[node name="Name" type="Label" parent="Screen"]
+text = "YOU"
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.84, 0.1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 38
+offset_top = 18
+offset_right = 150
+offset_bottom = 42
+
+[node name="Health" type="Label" parent="Screen"]
+text = "100"
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 9
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 38
+offset_top = 44
+offset_right = 120
+offset_bottom = 88
+
+[node name="Life" type="ProgressBar" parent="Screen"]
+value = 100.0
+show_percentage = false
+mouse_filter = 2
+theme_override_styles/background = SubResource("s168")
+theme_override_styles/fill = SubResource("s169")
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 118
+offset_top = 52
+offset_right = 336
+offset_bottom = 78
+
+[node name="AmmoPlate" type="Panel" parent="Screen"]
+theme_override_styles/panel = SubResource("s170")
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140
+offset_top = -98
+offset_right = 140
+offset_bottom = -22
+
+[node name="Weapon" type="Label" parent="Screen"]
+text = "BLASTER"
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.84, 0.1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124
+offset_top = -94
+offset_right = 6
+offset_bottom = -70
+
+[node name="Ammo" type="Label" parent="Screen"]
+text = "30"
+horizontal_alignment = 2
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 12
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50
+offset_top = -84
+offset_right = 60
+offset_bottom = -28
+
+[node name="Spare" type="Label" parent="Screen"]
+text = "/ 150"
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7, 0.7, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 5
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 60
+offset_top = -74
+offset_right = 122
+offset_bottom = -36
+
+[node name="WavePlate" type="Panel" parent="Screen"]
+theme_override_styles/panel = SubResource("s171")
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -190
+offset_top = 8
+offset_right = 190
+offset_bottom = 120
+
+[node name="Wave" type="Label" parent="Screen"]
+text = "ROUND 1 OF 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 6
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -190
+offset_top = 8
+offset_right = 190
+offset_bottom = 62
+
+[node name="Left" type="Label" parent="Screen"]
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.84, 0.1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -190
+offset_top = 66
+offset_right = 190
+offset_bottom = 90
+
+[node name="Score" type="Label" parent="Screen"]
+text = "SCORE 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -190
+offset_top = 92
+offset_right = 190
+offset_bottom = 114
+
+[node name="Message" type="Label" parent="Screen"]
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(1, 0.84, 0.1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 9
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380
+offset_top = -150
+offset_right = 380
+offset_bottom = -86
+
+[node name="Cross" type="Panel" parent="Screen"]
+theme_override_styles/panel = SubResource("s172")
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9
+offset_top = -9
+offset_right = 9
+offset_bottom = 9
+
+[node name="Hit" type="Label" parent="Screen"]
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(1, 0.3, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 8
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20
+offset_top = -18
+offset_right = 20
+offset_bottom = 18
+visible = false
+
+[node name="LookPad" type="Control" parent="Screen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Move" type="VirtualJoystick" parent="Screen"]
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 28
+offset_top = -248
+offset_right = 248
+offset_bottom = -28
+joystick_size = 200.0
+tip_size = 92.0
+theme_override_styles/normal_joystick = SubResource("s173")
+theme_override_styles/pressed_joystick = SubResource("s173")
+theme_override_styles/normal_tip = SubResource("s174")
+theme_override_styles/pressed_tip = SubResource("s175")
+
+[node name="Aim" type="VirtualJoystick" parent="Screen"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250
+offset_top = -250
+offset_right = -30
+offset_bottom = -30
+joystick_size = 200.0
+tip_size = 92.0
+deadzone_ratio = 0.05
+clampzone_ratio = 0.8
+response_curve = 1.15
+action_touch = &"fire"
+theme_override_styles/normal_joystick = SubResource("s176")
+theme_override_styles/pressed_joystick = SubResource("s176")
+theme_override_styles/normal_tip = SubResource("s177")
+theme_override_styles/pressed_tip = SubResource("s178")
+
+[node name="AimCaption" type="Label" parent="Screen"]
+text = "HOLD TO AIM AND FIRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280
+offset_top = -280
+offset_right = 0
+offset_bottom = -252
+
+[node name="Thumb" type="Control" parent="Screen"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Top" type="Control" parent="Screen"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+mouse_filter = 2
+
+[node name="Jump" type="TouchScreenButton" parent="Screen/Thumb"]
+position = Vector2(-164, -394)
+texture_normal = SubResource("s180")
+texture_pressed = SubResource("s182")
+action = "jump"
+
+[node name="Caption" type="Label" parent="Screen/Thumb/Jump"]
+text = "JUMP"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0
+offset_top = 38.0
+offset_right = 108
+offset_bottom = 70.0
+
+[node name="Reload" type="TouchScreenButton" parent="Screen/Thumb"]
+position = Vector2(-345, -130)
+texture_normal = SubResource("s184")
+texture_pressed = SubResource("s186")
+action = "reload"
+
+[node name="Caption" type="Label" parent="Screen/Thumb/Reload"]
+text = "RELOAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0
+offset_top = 34.0
+offset_right = 100
+offset_bottom = 66.0
+
+[node name="Swap" type="TouchScreenButton" parent="Screen/Thumb"]
+position = Vector2(-328, -268)
+texture_normal = SubResource("s188")
+texture_pressed = SubResource("s190")
+action = "swap"
+
+[node name="Caption" type="Label" parent="Screen/Thumb/Swap"]
+text = "SWAP"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0
+offset_top = 32.0
+offset_right = 96
+offset_bottom = 64.0
+
+[node name="View" type="TouchScreenButton" parent="Screen/Top"]
+position = Vector2(-112, 16)
+texture_normal = SubResource("s192")
+texture_pressed = SubResource("s194")
+action = "view"
+
+[node name="Caption" type="Label" parent="Screen/Top/View"]
+text = "VIEW"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0
+offset_top = 28.0
+offset_right = 88
+offset_bottom = 60.0
+
+[node name="Again" type="TouchScreenButton" parent="Screen/Top"]
+position = Vector2(-208, 16)
+texture_normal = SubResource("s196")
+texture_pressed = SubResource("s198")
+action = "restart"
+
+[node name="Caption" type="Label" parent="Screen/Top/Again"]
+text = "AGAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = SubResource("s167")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.97, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 4
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0
+offset_top = 28.0
+offset_right = 88
+offset_bottom = 60.0
+
+[node name="Rules" type="Entity" parent="."]
+script = ExtResource("e1")

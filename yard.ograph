@@ -1,0 +1,7394 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+functions = [{
+"frames": [],
+"name": "_start",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "clear"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "get",
+"parameters": {
+&"name": "hp"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 5,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "clear"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "kind"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 7,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "clear"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 8,
+"kind": "get",
+"parameters": {
+&"name": "cool"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 9,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "clear"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 10,
+"kind": "get",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 11,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "clear"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 12,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 13,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "clear"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 14,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/LookPad"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 15,
+"kind": "connect",
+"parameters": {
+&"signal": "gui_input",
+&"method": "on_pad"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": 14
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 17,
+"kind": "each",
+"parameters": {},
+"position": Vector2(2400, 0)
+}, {
+"id": 18,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 19,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "append",
+&"argument_0": false
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 20,
+"kind": "constant",
+"parameters": {
+&"value": 14
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 21,
+"kind": "each",
+"parameters": {},
+"position": Vector2(3000, 0)
+}, {
+"id": 22,
+"kind": "get",
+"parameters": {
+&"name": "hp"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 23,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "append",
+&"argument_0": 0.0
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 24,
+"kind": "constant",
+"parameters": {
+&"value": 14
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 25,
+"kind": "each",
+"parameters": {},
+"position": Vector2(3600, 0)
+}, {
+"id": 26,
+"kind": "get",
+"parameters": {
+&"name": "kind"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 27,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "append",
+&"argument_0": 0
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": 14
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 29,
+"kind": "each",
+"parameters": {},
+"position": Vector2(4200, 0)
+}, {
+"id": 30,
+"kind": "get",
+"parameters": {
+&"name": "cool"
+},
+"position": Vector2(4500, 170)
+}, {
+"id": 31,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "append",
+&"argument_0": 0.0
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 32,
+"kind": "constant",
+"parameters": {
+&"value": 10
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 33,
+"kind": "each",
+"parameters": {},
+"position": Vector2(4800, 0)
+}, {
+"id": 34,
+"kind": "get",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(5100, 170)
+}, {
+"id": 35,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "append",
+&"argument_0": 0.0
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 36,
+"kind": "constant",
+"parameters": {
+&"value": 5
+},
+"position": Vector2(5400, 170)
+}, {
+"id": 37,
+"kind": "each",
+"parameters": {},
+"position": Vector2(5400, 0)
+}, {
+"id": 38,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(5700, 170)
+}, {
+"id": 39,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "append",
+&"argument_0": 0.0
+},
+"position": Vector2(5700, 0)
+}, {
+"id": 40,
+"kind": "constant",
+"parameters": {
+&"value": [24, 6, 4]
+},
+"position": Vector2(6000, 340)
+}, {
+"id": 41,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "duplicate"
+},
+"position": Vector2(6000, 170)
+}, {
+"id": 42,
+"kind": "set",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(6000, 0)
+}, {
+"id": 43,
+"kind": "constant",
+"parameters": {
+&"value": [150, 36, 16]
+},
+"position": Vector2(6300, 340)
+}, {
+"id": 44,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "duplicate"
+},
+"position": Vector2(6300, 170)
+}, {
+"id": 45,
+"kind": "set",
+"parameters": {
+&"name": "spare"
+},
+"position": Vector2(6300, 0)
+}, {
+"id": 46,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Aim"
+},
+"position": Vector2(6600, 340)
+}, {
+"id": 47,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(6600, 170)
+}, {
+"id": 48,
+"kind": "call_method",
+"parameters": {
+&"class": "RayCast3D",
+&"method": "add_exception"
+},
+"position": Vector2(6600, 0)
+}, {
+"id": 49,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom/ChaseCamera/Aim"
+},
+"position": Vector2(6900, 340)
+}, {
+"id": 50,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(6900, 170)
+}, {
+"id": 51,
+"kind": "call_method",
+"parameters": {
+&"class": "RayCast3D",
+&"method": "add_exception"
+},
+"position": Vector2(6900, 0)
+}, {
+"id": 52,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(7200, 170)
+}, {
+"id": 53,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set",
+&"argument_0": 4,
+&"argument_1": 1e+06
+},
+"position": Vector2(7200, 0)
+}, {
+"id": 54,
+"kind": "call_function",
+"parameters": {
+&"function": "next_wave"
+},
+"position": Vector2(7500, 0)
+}],
+"wires": [[2, 0, 3, 1], [4, 0, 5, 1], [6, 0, 7, 1], [8, 0, 9, 1], [10, 0, 11, 1], [12, 0, 13, 1], [14, 0, 15, 1], [1, 0, 15, 0], [15, 0, 3, 0], [3, 0, 5, 0], [5, 0, 7, 0], [7, 0, 9, 0], [9, 0, 11, 0], [11, 0, 13, 0], [16, 0, 17, 1], [13, 0, 17, 0], [18, 0, 19, 1], [17, 0, 19, 0], [20, 0, 21, 1], [17, 1, 21, 0], [22, 0, 23, 1], [21, 0, 23, 0], [24, 0, 25, 1], [21, 1, 25, 0], [26, 0, 27, 1], [25, 0, 27, 0], [28, 0, 29, 1], [25, 1, 29, 0], [30, 0, 31, 1], [29, 0, 31, 0], [32, 0, 33, 1], [29, 1, 33, 0], [34, 0, 35, 1], [33, 0, 35, 0], [36, 0, 37, 1], [33, 1, 37, 0], [38, 0, 39, 1], [37, 0, 39, 0], [40, 0, 41, 0], [41, 0, 42, 1], [43, 0, 44, 0], [44, 0, 45, 1], [46, 0, 48, 1], [47, 0, 48, 2], [49, 0, 51, 1], [50, 0, 51, 2], [52, 0, 53, 1], [37, 1, 42, 0], [42, 0, 45, 0], [45, 0, 48, 0], [48, 0, 51, 0], [51, 0, 53, 0], [53, 0, 54, 0]]
+}, {
+"frames": [],
+"name": "on_pad",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "event",
+&"type": 24
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "is_class",
+&"argument_0": "InputEventScreenDrag"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "get_property",
+"parameters": {
+&"class": "InputEventScreenDrag",
+&"property": "relative"
+},
+"position": Vector2(600, 1870)
+}, {
+"id": 5,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector2",
+&"method": "length"
+},
+"position": Vector2(600, 1700)
+}, {
+"id": 6,
+"kind": "query_utility",
+"parameters": {
+&"function": "minf",
+&"argument_1": 40.0
+},
+"position": Vector2(600, 1530)
+}, {
+"id": 7,
+"kind": "operator",
+"parameters": {
+&"operator": "/",
+&"b": 25.0
+},
+"position": Vector2(600, 1360)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"a": 1.0
+},
+"position": Vector2(600, 1190)
+}, {
+"id": 9,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": -0.0065
+},
+"position": Vector2(600, 1020)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(600, 850)
+}, {
+"id": 11,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(600, 680)
+}, {
+"id": 12,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Views/Chase"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 13,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Views/Eyes"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 14,
+"kind": "select",
+"parameters": {},
+"position": Vector2(600, 170)
+}, {
+"id": 15,
+"kind": "call_method",
+"parameters": {
+&"class": "BodyController3D",
+&"method": "look"
+},
+"position": Vector2(600, 0)
+}],
+"wires": [[1, 1, 2, 0], [2, 0, 3, 1], [1, 1, 4, 0], [4, 0, 5, 0], [5, 0, 6, 0], [6, 0, 7, 0], [7, 0, 8, 1], [8, 0, 9, 0], [4, 0, 10, 0], [9, 0, 10, 1], [11, 0, 14, 0], [12, 0, 14, 1], [13, 0, 14, 2], [1, 0, 3, 0], [14, 0, 15, 1], [10, 0, 15, 2], [3, 0, 15, 0]]
+}, {
+"frames": [],
+"name": "scope",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "input_action",
+"parameters": {
+&"action": "fire",
+&"state": "pressed"
+},
+"position": Vector2(300, 1360)
+}, {
+"id": 3,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(300, 1190)
+}, {
+"id": 4,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": false
+},
+"position": Vector2(300, 1020)
+}, {
+"id": 5,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(300, 850)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "zoom"
+},
+"position": Vector2(300, 680)
+}, {
+"id": 7,
+"kind": "select",
+"parameters": {
+&"a": 1.0,
+&"b": 0.0
+},
+"position": Vector2(300, 510)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": 7.0
+},
+"position": Vector2(300, 340)
+}, {
+"id": 9,
+"kind": "query_utility",
+"parameters": {
+&"function": "move_toward"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 10,
+"kind": "set",
+"parameters": {
+&"name": "zoom"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 11,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 12,
+"kind": "get",
+"parameters": {
+&"name": "zoom"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 13,
+"kind": "query_utility",
+"parameters": {
+&"function": "lerpf",
+&"argument_0": 78.0,
+&"argument_1": 54.0
+},
+"position": Vector2(600, 170)
+}, {
+"id": 14,
+"kind": "set_property",
+"parameters": {
+&"class": "Camera3D",
+&"property": "fov"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 15,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Blaster"
+},
+"position": Vector2(900, 680)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": Vector3(0.017, -0.012, 0.06)
+},
+"position": Vector2(900, 510)
+}, {
+"id": 17,
+"kind": "get",
+"parameters": {
+&"name": "zoom"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 18,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "lerp",
+&"argument_0": Vector3(-0.11, 0.025, 0.06)
+},
+"position": Vector2(900, 170)
+}, {
+"id": 19,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "position"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 20,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Scatter"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": Vector3(0.3, -0.3, -0.72)
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 22,
+"kind": "get",
+"parameters": {
+&"name": "zoom"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 23,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "lerp",
+&"argument_0": Vector3(0, -0.19, -0.72)
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 24,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "position"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 25,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Rail"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 26,
+"kind": "constant",
+"parameters": {
+&"value": Vector3(0.3, -0.3, -0.72)
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 27,
+"kind": "get",
+"parameters": {
+&"name": "zoom"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 28,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "lerp",
+&"argument_0": Vector3(0, -0.19, -0.72)
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 29,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "position"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 30,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Touch"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 31,
+"kind": "get",
+"parameters": {
+&"name": "zoom"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 32,
+"kind": "query_utility",
+"parameters": {
+&"function": "lerpf",
+&"argument_0": 5.5,
+&"argument_1": 3.4
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 33,
+"kind": "set_property",
+"parameters": {
+&"class": "ScreenSampler",
+&"property": "look_speed"
+},
+"position": Vector2(1800, 0)
+}],
+"wires": [[3, 0, 4, 0], [2, 0, 5, 0], [4, 0, 5, 1], [5, 0, 7, 0], [1, 1, 8, 0], [6, 0, 9, 0], [7, 0, 9, 1], [8, 0, 9, 2], [9, 0, 10, 1], [12, 0, 13, 2], [11, 0, 14, 1], [13, 0, 14, 2], [16, 0, 18, 0], [17, 0, 18, 2], [15, 0, 19, 1], [18, 0, 19, 2], [21, 0, 23, 0], [22, 0, 23, 2], [20, 0, 24, 1], [23, 0, 24, 2], [26, 0, 28, 0], [27, 0, 28, 2], [25, 0, 29, 1], [28, 0, 29, 2], [31, 0, 32, 2], [30, 0, 33, 1], [32, 0, 33, 2], [1, 0, 10, 0], [10, 0, 14, 0], [14, 0, 33, 0], [33, 0, 19, 0], [19, 0, 24, 0], [24, 0, 29, 0]]
+}, {
+"frames": [],
+"name": "next_wave",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "wave"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "operator",
+"parameters": {
+&"operator": "<",
+&"b": 10
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "wave"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 6,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(600, 170)
+}, {
+"id": 7,
+"kind": "set",
+"parameters": {
+&"name": "wave"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 8,
+"kind": "get",
+"parameters": {
+&"name": "wave"
+},
+"position": Vector2(900, 850)
+}, {
+"id": 9,
+"kind": "operator",
+"parameters": {
+&"operator": "-",
+&"b": 1
+},
+"position": Vector2(900, 680)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": [[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 1, 2, 0, 1, 0, 0, 1, 0, 2], [0, 0, 1, 0, 0, 1, 2, 0, 1, 0, 0, 1, 0, 2, 1, 2, 2, 2], [0, 0, 1, 0, 0, 1, 2, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0], [0, 0, 1, 0, 0, 1, 2, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0, 1, 0], [0, 0, 1, 0, 0, 1, 2, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 2, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0, 1, 0, 0, 2, 0], [0, 0, 1, 0, 0, 1, 2, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0, 1, 0, 0, 2, 0, 0, 1, 2, 2, 2]]
+},
+"position": Vector2(900, 510)
+}, {
+"id": 11,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 12,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "duplicate"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 13,
+"kind": "set",
+"parameters": {
+&"name": "line"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 14,
+"kind": "get",
+"parameters": {
+&"name": "wave"
+},
+"position": Vector2(1200, 1530)
+}, {
+"id": 15,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 5
+},
+"position": Vector2(1200, 1360)
+}, {
+"id": 16,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 0
+},
+"position": Vector2(1200, 1190)
+}, {
+"id": 17,
+"kind": "get",
+"parameters": {
+&"name": "wave"
+},
+"position": Vector2(1200, 1020)
+}, {
+"id": 18,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 1
+},
+"position": Vector2(1200, 850)
+}, {
+"id": 19,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"a": "Round "
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 20,
+"kind": "select",
+"parameters": {
+&"a": ". Break the hauler pack.",
+&"b": ". Thin the swarm."
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 21,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 22,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Message"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 23,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 24,
+"kind": "set",
+"parameters": {
+&"name": "rest",
+&"value": 0.0
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 25,
+"kind": "set",
+"parameters": {
+&"name": "banner",
+&"value": 2.0
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 26,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Wave"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 27,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 28,
+"kind": "get",
+"parameters": {
+&"name": "hint"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 29,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"a": "Ten rounds held. The yard is yours. "
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 30,
+"kind": "call_function",
+"parameters": {
+&"function": "finish",
+&"pins": 1
+},
+"position": Vector2(2400, 0)
+}],
+"wires": [[2, 0, 3, 0], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 6, 0], [6, 0, 7, 1], [8, 0, 9, 0], [10, 0, 11, 0], [9, 0, 11, 1], [11, 0, 12, 0], [12, 0, 13, 1], [14, 0, 15, 0], [15, 0, 16, 0], [17, 0, 18, 0], [18, 0, 19, 1], [16, 0, 20, 0], [19, 0, 21, 0], [20, 0, 21, 1], [22, 0, 23, 1], [21, 0, 23, 2], [26, 0, 27, 1], [4, 0, 7, 0], [7, 0, 13, 0], [13, 0, 24, 0], [24, 0, 25, 0], [25, 0, 23, 0], [23, 0, 27, 0], [28, 0, 29, 1], [29, 0, 30, 2], [4, 1, 30, 0]]
+}, {
+"frames": [],
+"name": "finish",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "words",
+&"type": 4
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "set",
+"parameters": {
+&"name": "over",
+&"value": true
+},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Message"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 4,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 5,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Views"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 6,
+"kind": "call_method",
+"parameters": {
+&"class": "ControllerSwitch3D",
+&"method": "set_frozen",
+&"argument_0": true
+},
+"position": Vector2(900, 0)
+}],
+"wires": [[3, 0, 4, 1], [1, 1, 4, 2], [5, 0, 6, 1], [1, 0, 2, 0], [2, 0, 4, 0], [4, 0, 6, 0]]
+}, {
+"frames": [],
+"name": "spawn",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "get",
+"parameters": {
+&"name": "gap"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 4,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 5,
+"kind": "set",
+"parameters": {
+&"name": "gap"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "line"
+},
+"position": Vector2(900, 1020)
+}, {
+"id": 7,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "size"
+},
+"position": Vector2(900, 850)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0
+},
+"position": Vector2(900, 680)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "gap"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(900, 340)
+}, {
+"id": 11,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 12,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 13,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 14,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "find",
+&"argument_0": false
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 15,
+"kind": "set",
+"parameters": {
+&"name": "slot"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 16,
+"kind": "get",
+"parameters": {
+&"name": "slot"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 17,
+"kind": "operator",
+"parameters": {
+&"operator": ">=",
+&"b": 0
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 18,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 19,
+"kind": "get",
+"parameters": {
+&"name": "line"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 20,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "pop_front"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 21,
+"kind": "get",
+"parameters": {
+&"name": "slot"
+},
+"position": Vector2(3600, 1020)
+}, {
+"id": 22,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Drones"
+},
+"position": Vector2(3600, 850)
+}, {
+"id": 23,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(3600, 680)
+}, {
+"id": 24,
+"kind": "query_utility",
+"parameters": {
+&"function": "randi_range",
+&"argument_0": 0,
+&"argument_1": 3
+},
+"position": Vector2(3600, 510)
+}, {
+"id": 25,
+"kind": "constant",
+"parameters": {
+&"value": [Vector3(-14, 3.4, 12), Vector3(14, 3.4, 12), Vector3(-14, 3.4, -12), Vector3(14, 3.4, -12)]
+},
+"position": Vector2(3600, 340)
+}, {
+"id": 26,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 27,
+"kind": "set",
+"parameters": {
+&"name": "next"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 28,
+"kind": "get",
+"parameters": {
+&"name": "slot"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 29,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 30,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set",
+&"argument_1": true
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 31,
+"kind": "get",
+"parameters": {
+&"name": "slot"
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 32,
+"kind": "get",
+"parameters": {
+&"name": "next"
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 33,
+"kind": "get",
+"parameters": {
+&"name": "kind"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 34,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 35,
+"kind": "get",
+"parameters": {
+&"name": "slot"
+},
+"position": Vector2(3000, 850)
+}, {
+"id": 36,
+"kind": "get",
+"parameters": {
+&"name": "next"
+},
+"position": Vector2(3000, 680)
+}, {
+"id": 37,
+"kind": "constant",
+"parameters": {
+&"value": [20.0, 40.0, 150.0]
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 38,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 39,
+"kind": "get",
+"parameters": {
+&"name": "hp"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 40,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 41,
+"kind": "get",
+"parameters": {
+&"name": "slot"
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 42,
+"kind": "get",
+"parameters": {
+&"name": "cool"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 43,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set",
+&"argument_1": 1.6
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 44,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 45,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible",
+&"value": true
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 46,
+"kind": "get",
+"parameters": {
+&"name": "next"
+},
+"position": Vector2(4200, 510)
+}, {
+"id": 47,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 48,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 49,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible",
+&"value": true
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 50,
+"kind": "set",
+"parameters": {
+&"name": "gap",
+&"value": 0.9
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 51,
+"kind": "get",
+"parameters": {
+&"name": "line"
+},
+"position": Vector2(4800, 1190)
+}, {
+"id": 52,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "size"
+},
+"position": Vector2(4800, 1020)
+}, {
+"id": 53,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 0
+},
+"position": Vector2(4800, 850)
+}, {
+"id": 54,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(4800, 680)
+}, {
+"id": 55,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "count",
+&"argument_0": true
+},
+"position": Vector2(4800, 510)
+}, {
+"id": 56,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 0
+},
+"position": Vector2(4800, 340)
+}, {
+"id": 57,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 58,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(4800, 0)
+}, {
+"id": 59,
+"kind": "get",
+"parameters": {
+&"name": "rest"
+},
+"position": Vector2(5100, 340)
+}, {
+"id": 60,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(5100, 170)
+}, {
+"id": 61,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(5100, 0)
+}, {
+"id": 62,
+"kind": "set",
+"parameters": {
+&"name": "rest",
+&"value": 4.0
+},
+"position": Vector2(5400, 0)
+}, {
+"id": 63,
+"kind": "set",
+"parameters": {
+&"name": "banner",
+&"value": 3.0
+},
+"position": Vector2(5700, 0)
+}, {
+"id": 64,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Message"
+},
+"position": Vector2(6000, 170)
+}, {
+"id": 65,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text",
+&"value": "Round cleared."
+},
+"position": Vector2(6000, 0)
+}, {
+"id": 66,
+"kind": "get",
+"parameters": {
+&"name": "rest"
+},
+"position": Vector2(6300, 340)
+}, {
+"id": 67,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(6300, 170)
+}, {
+"id": 68,
+"kind": "set",
+"parameters": {
+&"name": "rest"
+},
+"position": Vector2(6300, 0)
+}, {
+"id": 69,
+"kind": "get",
+"parameters": {
+&"name": "rest"
+},
+"position": Vector2(6600, 340)
+}, {
+"id": 70,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(6600, 170)
+}, {
+"id": 71,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(6600, 0)
+}, {
+"id": 72,
+"kind": "call_function",
+"parameters": {
+&"function": "next_wave"
+},
+"position": Vector2(6900, 0)
+}],
+"wires": [[3, 0, 4, 0], [1, 1, 4, 1], [4, 0, 5, 1], [1, 0, 5, 0], [5, 0, 2, 0], [6, 0, 7, 0], [7, 0, 8, 0], [9, 0, 10, 0], [8, 0, 11, 0], [10, 0, 11, 1], [11, 0, 12, 1], [2, 0, 12, 0], [13, 0, 14, 0], [14, 0, 15, 1], [16, 0, 17, 0], [17, 0, 18, 1], [12, 0, 15, 0], [15, 0, 18, 0], [19, 0, 20, 1], [22, 0, 23, 0], [21, 0, 23, 1], [25, 0, 26, 0], [24, 0, 26, 1], [20, 1, 27, 1], [29, 0, 30, 1], [28, 0, 30, 2], [33, 0, 34, 1], [31, 0, 34, 2], [32, 0, 34, 3], [37, 0, 38, 0], [36, 0, 38, 1], [39, 0, 40, 1], [35, 0, 40, 2], [38, 0, 40, 3], [42, 0, 43, 1], [41, 0, 43, 2], [23, 0, 44, 1], [26, 0, 44, 2], [23, 0, 45, 1], [46, 0, 47, 0], [23, 0, 48, 0], [47, 0, 48, 1], [48, 0, 49, 1], [18, 0, 20, 0], [20, 0, 27, 0], [27, 0, 30, 0], [30, 0, 34, 0], [34, 0, 40, 0], [40, 0, 43, 0], [43, 0, 44, 0], [44, 0, 45, 0], [45, 0, 49, 0], [49, 0, 50, 0], [51, 0, 52, 0], [52, 0, 53, 0], [54, 0, 55, 0], [55, 0, 56, 0], [53, 0, 57, 0], [56, 0, 57, 1], [57, 0, 58, 1], [2, 1, 58, 0], [59, 0, 60, 0], [60, 0, 61, 1], [58, 0, 61, 0], [64, 0, 65, 1], [61, 0, 62, 0], [62, 0, 63, 0], [63, 0, 65, 0], [66, 0, 67, 0], [1, 1, 67, 1], [67, 0, 68, 1], [69, 0, 70, 0], [70, 0, 71, 1], [61, 1, 68, 0], [68, 0, 71, 0], [71, 0, 72, 0]]
+}, {
+"frames": [],
+"name": "hurt",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "amount",
+&"type": 2
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "over"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "get",
+"parameters": {
+&"name": "health"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 5,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 6,
+"kind": "query_utility",
+"parameters": {
+&"function": "maxi",
+&"argument_1": 0
+},
+"position": Vector2(600, 170)
+}, {
+"id": 7,
+"kind": "set",
+"parameters": {
+&"name": "health"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 8,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 9,
+"kind": "call_method",
+"parameters": {
+&"class": "CameraBoom3D",
+&"method": "add_trauma",
+&"argument_0": 0.4
+},
+"position": Vector2(900, 0)
+}, {
+"id": 10,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Views/Eyes"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 11,
+"kind": "call_method",
+"parameters": {
+&"class": "FirstPersonController3D",
+&"method": "add_trauma",
+&"argument_0": 0.4
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 12,
+"kind": "get",
+"parameters": {
+&"name": "health"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 13,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 14,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 15,
+"kind": "set",
+"parameters": {
+&"name": "flare",
+&"value": 0.45
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 16,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Hurt"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 17,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 18,
+"kind": "get",
+"parameters": {
+&"name": "hint"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 19,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"a": "Overrun. "
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 20,
+"kind": "call_function",
+"parameters": {
+&"function": "finish",
+&"pins": 1
+},
+"position": Vector2(2400, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 0, 3, 0], [4, 0, 5, 0], [1, 1, 5, 1], [5, 0, 6, 0], [6, 0, 7, 1], [8, 0, 9, 1], [10, 0, 11, 1], [12, 0, 13, 0], [13, 0, 14, 1], [16, 0, 17, 1], [3, 1, 7, 0], [7, 0, 15, 0], [15, 0, 9, 0], [9, 0, 11, 0], [11, 0, 17, 0], [17, 0, 14, 0], [18, 0, 19, 1], [19, 0, 20, 2], [14, 0, 20, 0]]
+}, {
+"frames": [],
+"name": "drones",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": 14
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "each",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 5,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Drones"
+},
+"position": Vector2(900, 1700)
+}, {
+"id": 8,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(900, 1530)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "kind"
+},
+"position": Vector2(1500, 3570)
+}, {
+"id": 10,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1500, 3400)
+}, {
+"id": 11,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(900, 1360)
+}, {
+"id": 12,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(900, 1190)
+}, {
+"id": 13,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(900, 1020)
+}, {
+"id": 14,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": Vector3(0, 1.3, 0)
+},
+"position": Vector2(900, 850)
+}, {
+"id": 15,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(900, 680)
+}, {
+"id": 16,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(900, 510)
+}, {
+"id": 17,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3,
+&"argument1": 0.0
+},
+"position": Vector2(900, 340)
+}, {
+"id": 18,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "length"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 19,
+"kind": "set",
+"parameters": {
+&"name": "far"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 20,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "normalized"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 21,
+"kind": "set",
+"parameters": {
+&"name": "aim"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 22,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 1
+},
+"position": Vector2(1500, 3230)
+}, {
+"id": 23,
+"kind": "get",
+"parameters": {
+&"name": "far"
+},
+"position": Vector2(1500, 3060)
+}, {
+"id": 24,
+"kind": "operator",
+"parameters": {
+&"operator": "<",
+&"b": 12.0
+},
+"position": Vector2(1500, 2890)
+}, {
+"id": 25,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(1500, 2720)
+}, {
+"id": 26,
+"kind": "get",
+"parameters": {
+&"name": "aim"
+},
+"position": Vector2(1500, 2550)
+}, {
+"id": 27,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(1500, 2380)
+}, {
+"id": 28,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": -0.6
+},
+"position": Vector2(1500, 2210)
+}, {
+"id": 29,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": 0.6
+},
+"position": Vector2(1500, 2040)
+}, {
+"id": 30,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3,
+&"argument1": 0.0
+},
+"position": Vector2(1500, 1870)
+}, {
+"id": 31,
+"kind": "get",
+"parameters": {
+&"name": "far"
+},
+"position": Vector2(1500, 1700)
+}, {
+"id": 32,
+"kind": "operator",
+"parameters": {
+&"operator": "<",
+&"b": 1.0
+},
+"position": Vector2(1500, 1530)
+}, {
+"id": 33,
+"kind": "get",
+"parameters": {
+&"name": "aim"
+},
+"position": Vector2(1500, 1360)
+}, {
+"id": 34,
+"kind": "select",
+"parameters": {
+&"a": Vector3(0, 0, 0)
+},
+"position": Vector2(1500, 1190)
+}, {
+"id": 35,
+"kind": "select",
+"parameters": {},
+"position": Vector2(1500, 1020)
+}, {
+"id": 36,
+"kind": "constant",
+"parameters": {
+&"value": [6.0, 3.4, 2.0]
+},
+"position": Vector2(1500, 850)
+}, {
+"id": 37,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 38,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 39,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 40,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 41,
+"kind": "set",
+"parameters": {
+&"name": "step"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 42,
+"kind": "get",
+"parameters": {
+&"name": "far"
+},
+"position": Vector2(1800, 1870)
+}, {
+"id": 43,
+"kind": "operator",
+"parameters": {
+&"operator": "<",
+&"b": 6.0
+},
+"position": Vector2(1800, 1700)
+}, {
+"id": 44,
+"kind": "operator",
+"parameters": {
+&"operator": "!=",
+&"b": 1
+},
+"position": Vector2(1800, 1530)
+}, {
+"id": 45,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(1800, 1360)
+}, {
+"id": 46,
+"kind": "select",
+"parameters": {
+&"a": 1.4,
+&"b": 3.5
+},
+"position": Vector2(1800, 1190)
+}, {
+"id": 47,
+"kind": "get",
+"parameters": {
+&"name": "step"
+},
+"position": Vector2(1800, 1020)
+}, {
+"id": 48,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 49,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": 2.5
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 50,
+"kind": "query_utility",
+"parameters": {
+&"function": "minf",
+&"argument_1": 1.0
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 51,
+"kind": "query_utility",
+"parameters": {
+&"function": "lerpf"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 52,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 53,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 54,
+"kind": "call_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "look_at",
+&"argument_1": Vector3(0, 1, 0)
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 55,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": -1.0
+},
+"position": Vector2(2400, 850)
+}, {
+"id": 56,
+"kind": "get",
+"parameters": {
+&"name": "cool"
+},
+"position": Vector2(2400, 680)
+}, {
+"id": 57,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 58,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 59,
+"kind": "get",
+"parameters": {
+&"name": "cool"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 60,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 61,
+"kind": "get",
+"parameters": {
+&"name": "cool"
+},
+"position": Vector2(2700, 1360)
+}, {
+"id": 62,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(2700, 1190)
+}, {
+"id": 63,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(2700, 1020)
+}, {
+"id": 64,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "length"
+},
+"position": Vector2(2700, 850)
+}, {
+"id": 65,
+"kind": "constant",
+"parameters": {
+&"value": [1.7, 18.0, 2.6]
+},
+"position": Vector2(2700, 680)
+}, {
+"id": 66,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 67,
+"kind": "operator",
+"parameters": {
+&"operator": "<"
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 68,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 69,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2700, 0)
+}, {
+"id": 70,
+"kind": "constant",
+"parameters": {
+&"value": [1.0, 2.8, 1.8]
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 71,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 72,
+"kind": "get",
+"parameters": {
+&"name": "cool"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 73,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 74,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 1
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 75,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3300, 0)
+}, {
+"id": 76,
+"kind": "call_function",
+"parameters": {
+&"function": "zap",
+&"pins": 1
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 77,
+"kind": "constant",
+"parameters": {
+&"value": [8, 9, 24]
+},
+"position": Vector2(3900, 340)
+}, {
+"id": 78,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 79,
+"kind": "call_function",
+"parameters": {
+&"function": "hurt",
+&"pins": 1
+},
+"position": Vector2(3900, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 0, 3, 0], [4, 0, 5, 0], [3, 2, 5, 1], [5, 0, 6, 1], [3, 0, 6, 0], [7, 0, 8, 0], [3, 2, 8, 1], [9, 0, 10, 0], [3, 2, 10, 1], [8, 0, 11, 0], [12, 0, 13, 0], [13, 0, 14, 0], [14, 0, 15, 0], [11, 0, 15, 1], [15, 0, 16, 0], [16, 0, 17, 0], [16, 2, 17, 2], [17, 0, 18, 0], [18, 0, 19, 1], [17, 0, 20, 0], [20, 0, 21, 1], [10, 0, 22, 0], [23, 0, 24, 0], [22, 0, 25, 0], [24, 0, 25, 1], [26, 0, 27, 0], [27, 2, 28, 0], [27, 0, 29, 0], [28, 0, 30, 0], [29, 0, 30, 2], [31, 0, 32, 0], [32, 0, 34, 0], [33, 0, 34, 2], [25, 0, 35, 0], [30, 0, 35, 1], [34, 0, 35, 2], [36, 0, 37, 0], [10, 0, 37, 1], [37, 0, 38, 0], [1, 1, 38, 1], [35, 0, 39, 0], [38, 0, 39, 1], [11, 0, 40, 0], [39, 0, 40, 1], [40, 0, 41, 1], [42, 0, 43, 0], [10, 0, 44, 0], [43, 0, 45, 0], [44, 0, 45, 1], [45, 0, 46, 0], [47, 0, 48, 0], [1, 1, 49, 0], [49, 0, 50, 0], [48, 1, 51, 0], [46, 0, 51, 1], [50, 0, 51, 2], [48, 0, 52, 0], [51, 0, 52, 1], [48, 2, 52, 2], [8, 0, 53, 1], [52, 0, 53, 2], [8, 0, 54, 1], [14, 0, 54, 2], [1, 1, 55, 0], [56, 0, 57, 0], [3, 2, 57, 1], [57, 0, 58, 0], [55, 0, 58, 1], [59, 0, 60, 1], [3, 2, 60, 2], [58, 0, 60, 3], [61, 0, 62, 0], [3, 2, 62, 1], [62, 0, 63, 0], [15, 0, 64, 0], [65, 0, 66, 0], [10, 0, 66, 1], [64, 0, 67, 0], [66, 0, 67, 1], [63, 0, 68, 0], [67, 0, 68, 1], [68, 0, 69, 1], [6, 0, 19, 0], [19, 0, 21, 0], [21, 0, 41, 0], [41, 0, 53, 0], [53, 0, 54, 0], [54, 0, 60, 0], [60, 0, 69, 0], [70, 0, 71, 0], [10, 0, 71, 1], [72, 0, 73, 1], [3, 2, 73, 2], [71, 0, 73, 3], [10, 0, 74, 0], [74, 0, 75, 1], [69, 0, 73, 0], [73, 0, 75, 0], [3, 2, 76, 2], [75, 0, 76, 0], [77, 0, 78, 0], [10, 0, 78, 1], [78, 0, 79, 2], [75, 1, 79, 0]]
+}, {
+"frames": [],
+"name": "zap",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "slot",
+&"type": 2
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Sight"
+},
+"position": Vector2(300, 680)
+}, {
+"id": 3,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Drones"
+},
+"position": Vector2(300, 510)
+}, {
+"id": 4,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 5,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 6,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(600, 680)
+}, {
+"id": 7,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": Vector3(0, 1.3, 0)
+},
+"position": Vector2(600, 340)
+}, {
+"id": 9,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 11,
+"kind": "set_property",
+"parameters": {
+&"class": "RayCast3D",
+&"property": "target_position"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 12,
+"kind": "call_method",
+"parameters": {
+&"class": "RayCast3D",
+&"method": "force_raycast_update"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 13,
+"kind": "query_method",
+"parameters": {
+&"class": "RayCast3D",
+&"method": "get_collider"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 14,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 15,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 16,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1200, 0)
+}, {
+"id": 17,
+"kind": "operator",
+"parameters": {
+&"operator": "-",
+&"b": Vector3(0, 0.3, 0)
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 18,
+"kind": "call_function",
+"parameters": {
+&"function": "trace",
+&"pins": 2
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 19,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Zap"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 20,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 21,
+"kind": "call_function",
+"parameters": {
+&"function": "hurt",
+&"pins": 1,
+&"argument0": 9
+},
+"position": Vector2(2100, 0)
+}],
+"wires": [[3, 0, 4, 0], [1, 1, 4, 1], [4, 0, 5, 0], [6, 0, 7, 0], [7, 0, 8, 0], [2, 0, 9, 1], [5, 0, 9, 2], [8, 0, 10, 0], [5, 0, 10, 1], [2, 0, 11, 1], [10, 0, 11, 2], [2, 0, 12, 1], [2, 0, 13, 0], [13, 0, 15, 0], [14, 0, 15, 1], [15, 0, 16, 1], [1, 0, 9, 0], [9, 0, 11, 0], [11, 0, 12, 0], [12, 0, 16, 0], [8, 0, 17, 0], [5, 0, 18, 2], [17, 0, 18, 3], [19, 0, 20, 1], [16, 0, 18, 0], [18, 0, 20, 0], [20, 0, 21, 0]]
+}, {
+"frames": [],
+"name": "trace",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "from",
+&"type": 9
+}, {
+&"name": "to",
+&"type": 9
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "tracer"
+},
+"position": Vector2(600, 680)
+}, {
+"id": 3,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Tracers"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 4,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 5,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "distance_to"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 6,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0.3
+},
+"position": Vector2(300, 170)
+}, {
+"id": 7,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 8,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "lerp",
+&"argument_1": 0.5
+},
+"position": Vector2(600, 170)
+}, {
+"id": 9,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 10,
+"kind": "call_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "look_at",
+&"argument_1": Vector3(0, 1, 0)
+},
+"position": Vector2(900, 0)
+}, {
+"id": 11,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3,
+&"argument0": 1.0,
+&"argument1": 1.0
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 12,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "scale"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 13,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible",
+&"value": true
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 14,
+"kind": "get",
+"parameters": {
+&"name": "tracer"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 15,
+"kind": "get",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 16,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set",
+&"argument_1": 0.06
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 17,
+"kind": "get",
+"parameters": {
+&"name": "tracer"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 18,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 19,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 10
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 20,
+"kind": "set",
+"parameters": {
+&"name": "tracer"
+},
+"position": Vector2(2100, 0)
+}],
+"wires": [[3, 0, 4, 0], [2, 0, 4, 1], [1, 1, 5, 0], [1, 2, 5, 1], [5, 0, 6, 0], [6, 0, 7, 1], [1, 0, 7, 0], [1, 1, 8, 0], [1, 2, 8, 1], [4, 0, 9, 1], [8, 0, 9, 2], [4, 0, 10, 1], [1, 2, 10, 2], [5, 0, 11, 2], [4, 0, 12, 1], [11, 0, 12, 2], [4, 0, 13, 1], [15, 0, 16, 1], [14, 0, 16, 2], [17, 0, 18, 0], [18, 0, 19, 0], [19, 0, 20, 1], [7, 0, 9, 0], [9, 0, 10, 0], [10, 0, 12, 0], [12, 0, 13, 0], [13, 0, 16, 0], [16, 0, 20, 0]]
+}, {
+"frames": [],
+"name": "shoot",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(300, 850)
+}, {
+"id": 3,
+"kind": "get",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(300, 680)
+}, {
+"id": 4,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(300, 510)
+}, {
+"id": 5,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": -1
+},
+"position": Vector2(300, 340)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 7,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": [0.116667, 0.75, 1.1]
+},
+"position": Vector2(600, 340)
+}, {
+"id": 9,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 10,
+"kind": "set",
+"parameters": {
+&"name": "delay"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 11,
+"kind": "set",
+"parameters": {
+&"name": "flash",
+&"value": 0.05
+},
+"position": Vector2(900, 0)
+}, {
+"id": 12,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 0
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 13,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1200, 0)
+}, {
+"id": 14,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 1
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 15,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": [1, 8, 1]
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 17,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 18,
+"kind": "each",
+"parameters": {},
+"position": Vector2(1800, 0)
+}, {
+"id": 19,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(2100, 0)
+}, {
+"id": 20,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Shot"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 21,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 22,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Blaster/AnimationPlayer"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 23,
+"kind": "call_method",
+"parameters": {
+&"class": "AnimationPlayer",
+&"method": "play",
+&"argument_0": &"Fire"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 24,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Scatter"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 25,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 26,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Rail"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 27,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": [95.0, 30.0, 120.0]
+},
+"position": Vector2(3600, 2890)
+}, {
+"id": 29,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3600, 2720)
+}, {
+"id": 30,
+"kind": "constant",
+"parameters": {
+&"value": [0.0, 0.075, 0.0]
+},
+"position": Vector2(3600, 2550)
+}, {
+"id": 31,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3600, 2380)
+}, {
+"id": 32,
+"kind": "get",
+"parameters": {
+&"name": "zoom"
+},
+"position": Vector2(3600, 2210)
+}, {
+"id": 33,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": 0.6
+},
+"position": Vector2(3600, 2040)
+}, {
+"id": 34,
+"kind": "operator",
+"parameters": {
+&"operator": "-",
+&"a": 1.0
+},
+"position": Vector2(3600, 1870)
+}, {
+"id": 35,
+"kind": "query_utility",
+"parameters": {
+&"function": "randf_range",
+&"argument_0": -1.0,
+&"argument_1": 1.0
+},
+"position": Vector2(3600, 1700)
+}, {
+"id": 36,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3600, 1530)
+}, {
+"id": 37,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3600, 1360)
+}, {
+"id": 38,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3600, 1190)
+}, {
+"id": 39,
+"kind": "query_utility",
+"parameters": {
+&"function": "randf_range",
+&"argument_0": -1.0,
+&"argument_1": 1.0
+},
+"position": Vector2(3600, 1020)
+}, {
+"id": 40,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3600, 850)
+}, {
+"id": 41,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3600, 680)
+}, {
+"id": 42,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3600, 510)
+}, {
+"id": 43,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": -1.0
+},
+"position": Vector2(3600, 340)
+}, {
+"id": 44,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 45,
+"kind": "set",
+"parameters": {
+&"name": "goal"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 46,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(3900, 850)
+}, {
+"id": 47,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom/ChaseCamera/Aim"
+},
+"position": Vector2(3900, 680)
+}, {
+"id": 48,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Aim"
+},
+"position": Vector2(3900, 510)
+}, {
+"id": 49,
+"kind": "select",
+"parameters": {},
+"position": Vector2(3900, 340)
+}, {
+"id": 50,
+"kind": "get",
+"parameters": {
+&"name": "goal"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 51,
+"kind": "set_property",
+"parameters": {
+&"class": "RayCast3D",
+&"property": "target_position"
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 52,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(4200, 680)
+}, {
+"id": 53,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom/ChaseCamera/Aim"
+},
+"position": Vector2(4200, 510)
+}, {
+"id": 54,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Aim"
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 55,
+"kind": "select",
+"parameters": {},
+"position": Vector2(4200, 170)
+}, {
+"id": 56,
+"kind": "call_method",
+"parameters": {
+&"class": "RayCast3D",
+&"method": "force_raycast_update"
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 57,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(4500, 4080)
+}, {
+"id": 58,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom/ChaseCamera/Aim"
+},
+"position": Vector2(4500, 3910)
+}, {
+"id": 59,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Aim"
+},
+"position": Vector2(4500, 3740)
+}, {
+"id": 60,
+"kind": "select",
+"parameters": {},
+"position": Vector2(4500, 3570)
+}, {
+"id": 61,
+"kind": "query_method",
+"parameters": {
+&"class": "RayCast3D",
+&"method": "is_colliding"
+},
+"position": Vector2(4500, 3400)
+}, {
+"id": 62,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(4500, 3230)
+}, {
+"id": 63,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom/ChaseCamera/Aim"
+},
+"position": Vector2(4500, 3060)
+}, {
+"id": 64,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Aim"
+},
+"position": Vector2(4500, 2890)
+}, {
+"id": 65,
+"kind": "select",
+"parameters": {},
+"position": Vector2(4500, 2720)
+}, {
+"id": 66,
+"kind": "query_method",
+"parameters": {
+&"class": "RayCast3D",
+&"method": "get_collision_point"
+},
+"position": Vector2(4500, 2550)
+}, {
+"id": 67,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(4500, 2380)
+}, {
+"id": 68,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom/ChaseCamera/Aim"
+},
+"position": Vector2(4500, 2210)
+}, {
+"id": 69,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Aim"
+},
+"position": Vector2(4500, 2040)
+}, {
+"id": 70,
+"kind": "select",
+"parameters": {},
+"position": Vector2(4500, 1870)
+}, {
+"id": 71,
+"kind": "get",
+"parameters": {
+&"name": "goal"
+},
+"position": Vector2(4500, 1700)
+}, {
+"id": 72,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "to_global"
+},
+"position": Vector2(4500, 1530)
+}, {
+"id": 73,
+"kind": "select",
+"parameters": {},
+"position": Vector2(4500, 1360)
+}, {
+"id": 74,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera"
+},
+"position": Vector2(4500, 1190)
+}, {
+"id": 75,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "to_global",
+&"argument_0": Vector3(0.06, -0.065, -0.5)
+},
+"position": Vector2(4500, 1020)
+}, {
+"id": 76,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(4500, 850)
+}, {
+"id": 77,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(4500, 680)
+}, {
+"id": 78,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": Vector3(0, 1.25, 0)
+},
+"position": Vector2(4500, 510)
+}, {
+"id": 79,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(4500, 340)
+}, {
+"id": 80,
+"kind": "select",
+"parameters": {},
+"position": Vector2(4500, 170)
+}, {
+"id": 81,
+"kind": "call_function",
+"parameters": {
+&"function": "trace",
+&"pins": 2
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 82,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(4800, 0)
+}, {
+"id": 83,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(5100, 850)
+}, {
+"id": 84,
+"kind": "select",
+"parameters": {},
+"position": Vector2(5100, 680)
+}, {
+"id": 85,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Fx/Flash"
+},
+"position": Vector2(5100, 510)
+}, {
+"id": 86,
+"kind": "get",
+"parameters": {
+&"name": "fx_flash"
+},
+"position": Vector2(5100, 340)
+}, {
+"id": 87,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(5100, 170)
+}, {
+"id": 88,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 89,
+"kind": "call_method",
+"parameters": {
+&"class": "CPUParticles3D",
+&"method": "restart"
+},
+"position": Vector2(5400, 0)
+}, {
+"id": 90,
+"kind": "get",
+"parameters": {
+&"name": "fx_flash"
+},
+"position": Vector2(5700, 510)
+}, {
+"id": 91,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(5700, 340)
+}, {
+"id": 92,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 6
+},
+"position": Vector2(5700, 170)
+}, {
+"id": 93,
+"kind": "set",
+"parameters": {
+&"name": "fx_flash"
+},
+"position": Vector2(5700, 0)
+}, {
+"id": 94,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(6000, 1020)
+}, {
+"id": 95,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom/ChaseCamera/Aim"
+},
+"position": Vector2(6000, 850)
+}, {
+"id": 96,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Aim"
+},
+"position": Vector2(6000, 680)
+}, {
+"id": 97,
+"kind": "select",
+"parameters": {},
+"position": Vector2(6000, 510)
+}, {
+"id": 98,
+"kind": "query_method",
+"parameters": {
+&"class": "RayCast3D",
+&"method": "get_collider"
+},
+"position": Vector2(6000, 340)
+}, {
+"id": 99,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "is_in_group",
+&"argument_0": &"drones"
+},
+"position": Vector2(6000, 170)
+}, {
+"id": 100,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(6000, 0)
+}, {
+"id": 101,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get_meta",
+&"argument_0": &"slot"
+},
+"position": Vector2(6300, 680)
+}, {
+"id": 102,
+"kind": "get",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(6300, 510)
+}, {
+"id": 103,
+"kind": "constant",
+"parameters": {
+&"value": [9.0, 8.0, 90.0]
+},
+"position": Vector2(6300, 340)
+}, {
+"id": 104,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(6300, 170)
+}, {
+"id": 105,
+"kind": "call_function",
+"parameters": {
+&"function": "hit",
+&"pins": 2
+},
+"position": Vector2(6300, 0)
+}, {
+"id": 106,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Fx/Spark"
+},
+"position": Vector2(6600, 510)
+}, {
+"id": 107,
+"kind": "get",
+"parameters": {
+&"name": "fx_spark"
+},
+"position": Vector2(6600, 340)
+}, {
+"id": 108,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(6600, 170)
+}, {
+"id": 109,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(6600, 0)
+}, {
+"id": 110,
+"kind": "call_method",
+"parameters": {
+&"class": "CPUParticles3D",
+&"method": "restart"
+},
+"position": Vector2(6900, 0)
+}, {
+"id": 111,
+"kind": "get",
+"parameters": {
+&"name": "fx_spark"
+},
+"position": Vector2(7200, 510)
+}, {
+"id": 112,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(7200, 340)
+}, {
+"id": 113,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 6
+},
+"position": Vector2(7200, 170)
+}, {
+"id": 114,
+"kind": "set",
+"parameters": {
+&"name": "fx_spark"
+},
+"position": Vector2(7200, 0)
+}, {
+"id": 115,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Fx/Dust"
+},
+"position": Vector2(7500, 510)
+}, {
+"id": 116,
+"kind": "get",
+"parameters": {
+&"name": "fx_dust"
+},
+"position": Vector2(7500, 340)
+}, {
+"id": 117,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(7500, 170)
+}, {
+"id": 118,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(7500, 0)
+}, {
+"id": 119,
+"kind": "call_method",
+"parameters": {
+&"class": "CPUParticles3D",
+&"method": "restart"
+},
+"position": Vector2(7800, 0)
+}, {
+"id": 120,
+"kind": "get",
+"parameters": {
+&"name": "fx_dust"
+},
+"position": Vector2(8100, 510)
+}, {
+"id": 121,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(8100, 340)
+}, {
+"id": 122,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 6
+},
+"position": Vector2(8100, 170)
+}, {
+"id": 123,
+"kind": "set",
+"parameters": {
+&"name": "fx_dust"
+},
+"position": Vector2(8100, 0)
+}],
+"wires": [[3, 0, 4, 0], [2, 0, 4, 1], [4, 0, 5, 0], [6, 0, 7, 1], [2, 0, 7, 2], [5, 0, 7, 3], [8, 0, 9, 0], [2, 0, 9, 1], [9, 0, 10, 1], [2, 0, 12, 0], [12, 0, 13, 1], [2, 0, 14, 0], [14, 0, 15, 1], [16, 0, 17, 0], [2, 0, 17, 1], [17, 0, 18, 1], [1, 0, 7, 0], [7, 0, 10, 0], [10, 0, 11, 0], [11, 0, 19, 0], [19, 0, 13, 0], [20, 0, 21, 1], [22, 0, 23, 1], [13, 0, 21, 0], [21, 0, 23, 0], [13, 1, 15, 0], [24, 0, 25, 1], [15, 0, 25, 0], [26, 0, 27, 1], [15, 1, 27, 0], [19, 1, 18, 0], [28, 0, 29, 0], [2, 0, 29, 1], [30, 0, 31, 0], [2, 0, 31, 1], [32, 0, 33, 0], [33, 0, 34, 1], [31, 0, 36, 0], [29, 0, 36, 1], [36, 0, 37, 0], [34, 0, 37, 1], [35, 0, 38, 0], [37, 0, 38, 1], [31, 0, 40, 0], [29, 0, 40, 1], [40, 0, 41, 0], [34, 0, 41, 1], [39, 0, 42, 0], [41, 0, 42, 1], [29, 0, 43, 0], [38, 0, 44, 0], [42, 0, 44, 1], [43, 0, 44, 2], [44, 0, 45, 1], [46, 0, 49, 0], [47, 0, 49, 1], [48, 0, 49, 2], [49, 0, 51, 1], [50, 0, 51, 2], [52, 0, 55, 0], [53, 0, 55, 1], [54, 0, 55, 2], [55, 0, 56, 1], [57, 0, 60, 0], [58, 0, 60, 1], [59, 0, 60, 2], [60, 0, 61, 0], [62, 0, 65, 0], [63, 0, 65, 1], [64, 0, 65, 2], [65, 0, 66, 0], [67, 0, 70, 0], [68, 0, 70, 1], [69, 0, 70, 2], [70, 0, 72, 0], [71, 0, 72, 1], [61, 0, 73, 0], [66, 0, 73, 1], [72, 0, 73, 2], [74, 0, 75, 0], [76, 0, 77, 0], [77, 0, 78, 0], [79, 0, 80, 0], [78, 0, 80, 1], [75, 0, 80, 2], [80, 0, 81, 2], [73, 0, 81, 3], [61, 0, 82, 1], [83, 0, 84, 0], [78, 0, 84, 1], [75, 0, 84, 2], [85, 0, 87, 0], [86, 0, 87, 1], [87, 0, 88, 1], [84, 0, 88, 2], [87, 0, 89, 1], [90, 0, 91, 0], [91, 0, 92, 0], [92, 0, 93, 1], [18, 0, 45, 0], [45, 0, 51, 0], [51, 0, 56, 0], [56, 0, 81, 0], [81, 0, 88, 0], [88, 0, 89, 0], [89, 0, 93, 0], [93, 0, 82, 0], [94, 0, 97, 0], [95, 0, 97, 1], [96, 0, 97, 2], [97, 0, 98, 0], [98, 0, 99, 0], [99, 0, 100, 1], [82, 0, 100, 0], [98, 0, 101, 0], [103, 0, 104, 0], [102, 0, 104, 1], [101, 0, 105, 2], [104, 0, 105, 3], [100, 0, 105, 0], [106, 0, 108, 0], [107, 0, 108, 1], [108, 0, 109, 1], [73, 0, 109, 2], [108, 0, 110, 1], [111, 0, 112, 0], [112, 0, 113, 0], [113, 0, 114, 1], [115, 0, 117, 0], [116, 0, 117, 1], [117, 0, 118, 1], [73, 0, 118, 2], [117, 0, 119, 1], [120, 0, 121, 0], [121, 0, 122, 0], [122, 0, 123, 1], [100, 1, 109, 0], [109, 0, 110, 0], [110, 0, 114, 0], [114, 0, 118, 0], [118, 0, 119, 0], [119, 0, 123, 0]]
+}, {
+"frames": [],
+"name": "hit",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "slot",
+&"type": 2
+}, {
+&"name": "damage",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "hp"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 6,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 7,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(600, 170)
+}, {
+"id": 8,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 9,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Drones"
+},
+"position": Vector2(1800, 1020)
+}, {
+"id": 10,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 11,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": -1.0
+},
+"position": Vector2(900, 850)
+}, {
+"id": 12,
+"kind": "get",
+"parameters": {
+&"name": "hp"
+},
+"position": Vector2(900, 680)
+}, {
+"id": 13,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 14,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 15,
+"kind": "get",
+"parameters": {
+&"name": "hp"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 16,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 17,
+"kind": "set",
+"parameters": {
+&"name": "marker",
+&"value": 0.1
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 18,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Hit"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 19,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 20,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 21,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Fx/Hit"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 22,
+"kind": "get",
+"parameters": {
+&"name": "fx_hit"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 23,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 24,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 25,
+"kind": "call_method",
+"parameters": {
+&"class": "CPUParticles3D",
+&"method": "restart"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 26,
+"kind": "get",
+"parameters": {
+&"name": "fx_hit"
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 27,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 28,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 6
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 29,
+"kind": "set",
+"parameters": {
+&"name": "fx_hit"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 30,
+"kind": "get",
+"parameters": {
+&"name": "kind"
+},
+"position": Vector2(3900, 1020)
+}, {
+"id": 31,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3900, 850)
+}, {
+"id": 32,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 33,
+"kind": "set",
+"parameters": {
+&"name": "goal"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 34,
+"kind": "get",
+"parameters": {
+&"name": "burst"
+},
+"position": Vector2(3000, 680)
+}, {
+"id": 35,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Bursts"
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 36,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 37,
+"kind": "get",
+"parameters": {
+&"name": "goal"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 38,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 39,
+"kind": "call_method",
+"parameters": {
+&"class": "CPUParticles3D",
+&"method": "restart"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 40,
+"kind": "get",
+"parameters": {
+&"name": "burst"
+},
+"position": Vector2(3600, 510)
+}, {
+"id": 41,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(3600, 340)
+}, {
+"id": 42,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 4
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 43,
+"kind": "set",
+"parameters": {
+&"name": "burst"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 44,
+"kind": "get",
+"parameters": {
+&"name": "score"
+},
+"position": Vector2(3900, 680)
+}, {
+"id": 45,
+"kind": "constant",
+"parameters": {
+&"value": [10, 20, 40]
+},
+"position": Vector2(3900, 510)
+}, {
+"id": 46,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3900, 340)
+}, {
+"id": 47,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 48,
+"kind": "set",
+"parameters": {
+&"name": "score"
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 49,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": 2.0
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 50,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3,
+&"argument1": -30.0,
+&"argument2": 0.0
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 51,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 52,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(4500, 340)
+}, {
+"id": 53,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(4500, 170)
+}, {
+"id": 54,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible",
+&"value": false
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 55,
+"kind": "query_utility",
+"parameters": {
+&"function": "randf"
+},
+"position": Vector2(4800, 340)
+}, {
+"id": 56,
+"kind": "operator",
+"parameters": {
+&"operator": "<",
+&"b": 0.25
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 57,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(4800, 0)
+}, {
+"id": 58,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(5100, 170)
+}, {
+"id": 59,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set",
+&"argument_1": false
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 60,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible",
+&"value": false
+},
+"position": Vector2(5400, 0)
+}, {
+"id": 61,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Burst"
+},
+"position": Vector2(5700, 170)
+}, {
+"id": 62,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(5700, 0)
+}, {
+"id": 63,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Pickups"
+},
+"position": Vector2(6000, 850)
+}, {
+"id": 64,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child",
+&"argument_0": 4
+},
+"position": Vector2(6000, 680)
+}, {
+"id": 65,
+"kind": "get",
+"parameters": {
+&"name": "goal"
+},
+"position": Vector2(6000, 510)
+}, {
+"id": 66,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(6000, 340)
+}, {
+"id": 67,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3,
+&"argument1": 0.7
+},
+"position": Vector2(6000, 170)
+}, {
+"id": 68,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(6000, 0)
+}, {
+"id": 69,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(6300, 170)
+}, {
+"id": 70,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set",
+&"argument_0": 4,
+&"argument_1": 0.0
+},
+"position": Vector2(6300, 0)
+}],
+"wires": [[2, 0, 3, 0], [1, 1, 3, 1], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 6, 0], [1, 1, 6, 1], [6, 0, 7, 0], [7, 0, 8, 1], [9, 0, 10, 0], [1, 1, 10, 1], [1, 2, 11, 0], [12, 0, 13, 0], [1, 1, 13, 1], [13, 0, 14, 0], [11, 0, 14, 1], [15, 0, 16, 1], [1, 1, 16, 2], [14, 0, 16, 3], [18, 0, 19, 1], [10, 0, 20, 0], [21, 0, 23, 0], [22, 0, 23, 1], [23, 0, 24, 1], [20, 0, 24, 2], [23, 0, 25, 1], [26, 0, 27, 0], [27, 0, 28, 0], [28, 0, 29, 1], [4, 0, 16, 0], [16, 0, 17, 0], [17, 0, 19, 0], [19, 0, 24, 0], [24, 0, 25, 0], [25, 0, 29, 0], [29, 0, 8, 0], [30, 0, 31, 0], [1, 1, 31, 1], [10, 0, 32, 0], [32, 0, 33, 1], [35, 0, 36, 0], [34, 0, 36, 1], [36, 0, 38, 1], [37, 0, 38, 2], [36, 0, 39, 1], [40, 0, 41, 0], [41, 0, 42, 0], [42, 0, 43, 1], [45, 0, 46, 0], [31, 0, 46, 1], [44, 0, 47, 0], [46, 0, 47, 1], [47, 0, 48, 1], [1, 1, 49, 0], [49, 0, 50, 0], [10, 0, 51, 1], [50, 0, 51, 2], [31, 0, 52, 0], [10, 0, 53, 0], [52, 0, 53, 1], [53, 0, 54, 1], [55, 0, 56, 0], [56, 0, 57, 1], [58, 0, 59, 1], [1, 1, 59, 2], [10, 0, 60, 1], [61, 0, 62, 1], [8, 0, 59, 0], [59, 0, 33, 0], [33, 0, 38, 0], [38, 0, 39, 0], [39, 0, 43, 0], [43, 0, 48, 0], [48, 0, 54, 0], [54, 0, 60, 0], [60, 0, 51, 0], [51, 0, 62, 0], [62, 0, 57, 0], [63, 0, 64, 0], [65, 0, 66, 0], [66, 0, 67, 0], [66, 2, 67, 2], [64, 0, 68, 1], [67, 0, 68, 2], [69, 0, 70, 1], [57, 0, 68, 0], [68, 0, 70, 0]]
+}, {
+"frames": [],
+"name": "weapon",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "sequence",
+"parameters": {
+&"pins": 3
+},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "get",
+"parameters": {
+&"name": "delay"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 4,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 5,
+"kind": "set",
+"parameters": {
+&"name": "delay"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 6,
+"kind": "input_action",
+"parameters": {
+&"action": "swap",
+&"state": "just_pressed"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 7,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 8,
+"kind": "get",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 9,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 3
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 11,
+"kind": "call_function",
+"parameters": {
+&"function": "draw",
+&"pins": 1
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 12,
+"kind": "constant",
+"parameters": {
+&"value": 3
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 13,
+"kind": "each",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 14,
+"kind": "singleton",
+"parameters": {
+&"name": "Input"
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 15,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 16,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 1
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 17,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"a": "weapon_"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 18,
+"kind": "query_method",
+"parameters": {
+&"class": "Input",
+&"method": "is_action_just_pressed"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 19,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1800, 0)
+}, {
+"id": 20,
+"kind": "call_function",
+"parameters": {
+&"function": "draw",
+&"pins": 1
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 21,
+"kind": "get",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(3300, 1530)
+}, {
+"id": 22,
+"kind": "get",
+"parameters": {
+&"name": "reload"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 23,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0.0
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 24,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2400, 0)
+}, {
+"id": 25,
+"kind": "get",
+"parameters": {
+&"name": "reload"
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 26,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 27,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2700, 0)
+}, {
+"id": 28,
+"kind": "get",
+"parameters": {
+&"name": "reload"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 29,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 30,
+"kind": "set",
+"parameters": {
+&"name": "reload"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 31,
+"kind": "constant",
+"parameters": {
+&"value": [24, 6, 4]
+},
+"position": Vector2(3300, 1360)
+}, {
+"id": 32,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3300, 1190)
+}, {
+"id": 33,
+"kind": "get",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(3300, 1020)
+}, {
+"id": 34,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3300, 850)
+}, {
+"id": 35,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 36,
+"kind": "get",
+"parameters": {
+&"name": "spare"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 37,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 38,
+"kind": "query_utility",
+"parameters": {
+&"function": "mini"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 39,
+"kind": "set",
+"parameters": {
+&"name": "moved"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 40,
+"kind": "get",
+"parameters": {
+&"name": "moved"
+},
+"position": Vector2(3600, 850)
+}, {
+"id": 41,
+"kind": "get",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(3600, 680)
+}, {
+"id": 42,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3600, 510)
+}, {
+"id": 43,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(3600, 340)
+}, {
+"id": 44,
+"kind": "get",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 45,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 46,
+"kind": "get",
+"parameters": {
+&"name": "moved"
+},
+"position": Vector2(3900, 1020)
+}, {
+"id": 47,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": -1
+},
+"position": Vector2(3900, 850)
+}, {
+"id": 48,
+"kind": "get",
+"parameters": {
+&"name": "spare"
+},
+"position": Vector2(3900, 680)
+}, {
+"id": 49,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3900, 510)
+}, {
+"id": 50,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(3900, 340)
+}, {
+"id": 51,
+"kind": "get",
+"parameters": {
+&"name": "spare"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 52,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 53,
+"kind": "input_action",
+"parameters": {
+&"action": "fire",
+&"state": "pressed"
+},
+"position": Vector2(4200, 2890)
+}, {
+"id": 54,
+"kind": "get",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(4200, 2720)
+}, {
+"id": 55,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4200, 2550)
+}, {
+"id": 56,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 0
+},
+"position": Vector2(4200, 2380)
+}, {
+"id": 57,
+"kind": "input_action",
+"parameters": {
+&"action": "reload",
+&"state": "just_pressed"
+},
+"position": Vector2(4200, 2210)
+}, {
+"id": 58,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(4200, 2040)
+}, {
+"id": 59,
+"kind": "operator",
+"parameters": {
+&"operator": "or"
+},
+"position": Vector2(4200, 1870)
+}, {
+"id": 60,
+"kind": "get",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(4200, 1700)
+}, {
+"id": 61,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4200, 1530)
+}, {
+"id": 62,
+"kind": "constant",
+"parameters": {
+&"value": [24, 6, 4]
+},
+"position": Vector2(4200, 1360)
+}, {
+"id": 63,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4200, 1190)
+}, {
+"id": 64,
+"kind": "operator",
+"parameters": {
+&"operator": "<"
+},
+"position": Vector2(4200, 1020)
+}, {
+"id": 65,
+"kind": "get",
+"parameters": {
+&"name": "spare"
+},
+"position": Vector2(4200, 850)
+}, {
+"id": 66,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4200, 680)
+}, {
+"id": 67,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0
+},
+"position": Vector2(4200, 510)
+}, {
+"id": 68,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 69,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 70,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(4200, 0)
+}, {
+"id": 71,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 0
+},
+"position": Vector2(4500, 340)
+}, {
+"id": 72,
+"kind": "select",
+"parameters": {
+&"a": 1.72,
+&"b": 1.1
+},
+"position": Vector2(4500, 170)
+}, {
+"id": 73,
+"kind": "set",
+"parameters": {
+&"name": "reload"
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 74,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Reload"
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 75,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(4800, 0)
+}, {
+"id": 76,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Blaster/AnimationPlayer"
+},
+"position": Vector2(5100, 170)
+}, {
+"id": 77,
+"kind": "call_method",
+"parameters": {
+&"class": "AnimationPlayer",
+&"method": "play",
+&"argument_0": &"Reload"
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 78,
+"kind": "get",
+"parameters": {
+&"name": "delay"
+},
+"position": Vector2(5400, 850)
+}, {
+"id": 79,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(5400, 680)
+}, {
+"id": 80,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": false
+},
+"position": Vector2(5400, 510)
+}, {
+"id": 81,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(5400, 340)
+}, {
+"id": 82,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(5400, 170)
+}, {
+"id": 83,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(5400, 0)
+}, {
+"id": 84,
+"kind": "call_function",
+"parameters": {
+&"function": "shoot"
+},
+"position": Vector2(5700, 0)
+}],
+"wires": [[3, 0, 4, 0], [1, 1, 4, 1], [4, 0, 5, 1], [1, 0, 5, 0], [5, 0, 2, 0], [6, 0, 7, 1], [2, 0, 7, 0], [8, 0, 9, 0], [9, 0, 10, 0], [10, 0, 11, 2], [7, 0, 11, 0], [12, 0, 13, 1], [2, 1, 13, 0], [13, 2, 15, 0], [15, 0, 16, 0], [16, 0, 17, 1], [14, 0, 18, 0], [17, 0, 18, 1], [18, 0, 19, 1], [13, 0, 19, 0], [13, 2, 20, 2], [19, 0, 20, 0], [22, 0, 23, 0], [23, 0, 24, 1], [2, 2, 24, 0], [25, 0, 26, 0], [26, 0, 27, 1], [28, 0, 29, 0], [1, 1, 29, 1], [29, 0, 30, 1], [24, 0, 30, 0], [30, 0, 27, 0], [31, 0, 32, 0], [21, 0, 32, 1], [33, 0, 34, 0], [21, 0, 34, 1], [32, 0, 35, 0], [34, 0, 35, 1], [36, 0, 37, 0], [21, 0, 37, 1], [35, 0, 38, 0], [37, 0, 38, 1], [38, 0, 39, 1], [41, 0, 42, 0], [21, 0, 42, 1], [42, 0, 43, 0], [40, 0, 43, 1], [44, 0, 45, 1], [21, 0, 45, 2], [43, 0, 45, 3], [46, 0, 47, 0], [48, 0, 49, 0], [21, 0, 49, 1], [49, 0, 50, 0], [47, 0, 50, 1], [51, 0, 52, 1], [21, 0, 52, 2], [50, 0, 52, 3], [27, 0, 39, 0], [39, 0, 45, 0], [45, 0, 52, 0], [54, 0, 55, 0], [21, 0, 55, 1], [55, 0, 56, 0], [56, 0, 58, 0], [53, 0, 58, 1], [57, 0, 59, 0], [58, 0, 59, 1], [60, 0, 61, 0], [21, 0, 61, 1], [62, 0, 63, 0], [21, 0, 63, 1], [61, 0, 64, 0], [63, 0, 64, 1], [65, 0, 66, 0], [21, 0, 66, 1], [66, 0, 67, 0], [64, 0, 68, 0], [67, 0, 68, 1], [59, 0, 69, 0], [68, 0, 69, 1], [69, 0, 70, 1], [24, 1, 70, 0], [21, 0, 71, 0], [71, 0, 72, 0], [72, 0, 73, 1], [74, 0, 75, 1], [76, 0, 77, 1], [70, 0, 73, 0], [73, 0, 75, 0], [75, 0, 77, 0], [78, 0, 79, 0], [56, 0, 80, 0], [79, 0, 81, 0], [80, 0, 81, 1], [53, 0, 82, 0], [81, 0, 82, 1], [82, 0, 83, 1], [70, 1, 83, 0], [83, 0, 84, 0]]
+}, {
+"frames": [],
+"name": "draw",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "index",
+&"type": 2
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": 3
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "each",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "set",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 5,
+"kind": "set",
+"parameters": {
+&"name": "reload",
+&"value": 0.0
+},
+"position": Vector2(900, 0)
+}, {
+"id": 6,
+"kind": "set",
+"parameters": {
+&"name": "delay",
+&"value": 0.25
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 7,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 8,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 9,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 11,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible"
+},
+"position": Vector2(1500, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 1, 4, 1], [1, 0, 4, 0], [4, 0, 5, 0], [5, 0, 6, 0], [6, 0, 3, 0], [3, 2, 7, 0], [8, 0, 9, 0], [7, 0, 9, 1], [3, 2, 10, 0], [1, 1, 10, 1], [9, 0, 11, 1], [10, 0, 11, 2], [3, 0, 11, 0]]
+}, {
+"frames": [],
+"name": "pickups",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": 5
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "each",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "get",
+"parameters": {
+&"name": "spin"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 5,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "set",
+"parameters": {
+&"name": "spin"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Pickups"
+},
+"position": Vector2(1200, 850)
+}, {
+"id": 8,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 10,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 11,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0.0
+},
+"position": Vector2(900, 170)
+}, {
+"id": 12,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 13,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 14,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 15,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 16,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 17,
+"kind": "get",
+"parameters": {
+&"name": "spin"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 18,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3,
+&"argument0": 0.0,
+&"argument2": 0.0
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 19,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "rotation"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 20,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": -1.0
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 21,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 22,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 23,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 24,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 25,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 26,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(2100, 1020)
+}, {
+"id": 27,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 28,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": Vector3(0, 0.7, 0)
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 29,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 30,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "distance_to"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 31,
+"kind": "operator",
+"parameters": {
+&"operator": "<",
+&"b": 1.5
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 32,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2100, 0)
+}, {
+"id": 33,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 2
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 34,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 0
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 35,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2400, 0)
+}, {
+"id": 36,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 4
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 37,
+"kind": "select",
+"parameters": {
+&"a": 1e+06,
+&"b": 14.0
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 38,
+"kind": "get",
+"parameters": {
+&"name": "away"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 39,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 40,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Take"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 41,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 42,
+"kind": "get",
+"parameters": {
+&"name": "health"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 43,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 35
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 44,
+"kind": "query_utility",
+"parameters": {
+&"function": "mini",
+&"argument_1": 100
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 45,
+"kind": "set",
+"parameters": {
+&"name": "health"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 46,
+"kind": "constant",
+"parameters": {
+&"value": 3
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 47,
+"kind": "each",
+"parameters": {},
+"position": Vector2(3600, 0)
+}, {
+"id": 48,
+"kind": "constant",
+"parameters": {
+&"value": [24, 6, 4]
+},
+"position": Vector2(3900, 1190)
+}, {
+"id": 49,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3900, 1020)
+}, {
+"id": 50,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": 2
+},
+"position": Vector2(3900, 850)
+}, {
+"id": 51,
+"kind": "get",
+"parameters": {
+&"name": "spare"
+},
+"position": Vector2(3900, 680)
+}, {
+"id": 52,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3900, 510)
+}, {
+"id": 53,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(3900, 340)
+}, {
+"id": 54,
+"kind": "get",
+"parameters": {
+&"name": "spare"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 55,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(3900, 0)
+}],
+"wires": [[2, 0, 3, 1], [4, 0, 5, 0], [1, 1, 5, 1], [5, 0, 6, 1], [1, 0, 6, 0], [6, 0, 3, 0], [7, 0, 8, 0], [3, 2, 8, 1], [9, 0, 10, 0], [3, 2, 10, 1], [10, 0, 11, 0], [11, 0, 12, 1], [13, 0, 14, 0], [3, 2, 14, 1], [14, 0, 15, 0], [8, 0, 16, 1], [15, 0, 16, 2], [17, 0, 18, 1], [8, 0, 19, 1], [18, 0, 19, 2], [3, 0, 16, 0], [16, 0, 19, 0], [19, 0, 12, 0], [1, 1, 20, 0], [21, 0, 22, 0], [3, 2, 22, 1], [22, 0, 23, 0], [20, 0, 23, 1], [24, 0, 25, 1], [3, 2, 25, 2], [23, 0, 25, 3], [12, 0, 25, 0], [26, 0, 27, 0], [27, 0, 28, 0], [8, 0, 29, 0], [29, 0, 30, 0], [28, 0, 30, 1], [30, 0, 31, 0], [31, 0, 32, 1], [12, 1, 32, 0], [3, 2, 33, 0], [33, 0, 34, 0], [34, 0, 35, 1], [3, 2, 36, 0], [36, 0, 37, 0], [38, 0, 39, 1], [3, 2, 39, 2], [37, 0, 39, 3], [40, 0, 41, 1], [32, 0, 39, 0], [39, 0, 41, 0], [41, 0, 35, 0], [42, 0, 43, 0], [43, 0, 44, 0], [44, 0, 45, 1], [35, 0, 45, 0], [46, 0, 47, 1], [35, 1, 47, 0], [48, 0, 49, 0], [47, 2, 49, 1], [49, 0, 50, 0], [51, 0, 52, 0], [47, 2, 52, 1], [52, 0, 53, 0], [50, 0, 53, 1], [54, 0, 55, 1], [47, 2, 55, 2], [53, 0, 55, 3], [47, 0, 55, 0]]
+}, {
+"frames": [],
+"name": "effects",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "flash"
+},
+"position": Vector2(300, 510)
+}, {
+"id": 3,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 4,
+"kind": "query_utility",
+"parameters": {
+&"function": "maxf",
+&"argument_1": 0.0
+},
+"position": Vector2(300, 170)
+}, {
+"id": 5,
+"kind": "set",
+"parameters": {
+&"name": "flash"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "marker"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 7,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 8,
+"kind": "query_utility",
+"parameters": {
+&"function": "maxf",
+&"argument_1": 0.0
+},
+"position": Vector2(600, 170)
+}, {
+"id": 9,
+"kind": "set",
+"parameters": {
+&"name": "marker"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 10,
+"kind": "get",
+"parameters": {
+&"name": "flare"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 11,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 12,
+"kind": "query_utility",
+"parameters": {
+&"function": "maxf",
+&"argument_1": 0.0
+},
+"position": Vector2(900, 170)
+}, {
+"id": 13,
+"kind": "set",
+"parameters": {
+&"name": "flare"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 14,
+"kind": "get",
+"parameters": {
+&"name": "banner"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 15,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 16,
+"kind": "query_utility",
+"parameters": {
+&"function": "maxf",
+&"argument_1": 0.0
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 17,
+"kind": "set",
+"parameters": {
+&"name": "banner"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 18,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Flash"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 19,
+"kind": "get",
+"parameters": {
+&"name": "flash"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 20,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0.0
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 21,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 22,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Hit"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 23,
+"kind": "get",
+"parameters": {
+&"name": "marker"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 24,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0.0
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 25,
+"kind": "set_property",
+"parameters": {
+&"class": "CanvasItem",
+&"property": "visible"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 26,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Hurt"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 27,
+"kind": "get",
+"parameters": {
+&"name": "flare"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 28,
+"kind": "compose",
+"parameters": {
+&"type": "Color",
+&"pins": 4,
+&"argument0": 0.8,
+&"argument1": 0.02,
+&"argument2": 0.02
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 29,
+"kind": "set_property",
+"parameters": {
+&"class": "ColorRect",
+&"property": "color"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 30,
+"kind": "get",
+"parameters": {
+&"name": "banner"
+},
+"position": Vector2(2400, 850)
+}, {
+"id": 31,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(2400, 680)
+}, {
+"id": 32,
+"kind": "get",
+"parameters": {
+&"name": "over"
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 33,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": false
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 34,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 35,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2400, 0)
+}, {
+"id": 36,
+"kind": "constant",
+"parameters": {
+&"value": 10
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 37,
+"kind": "each",
+"parameters": {},
+"position": Vector2(2700, 0)
+}, {
+"id": 38,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Message"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 39,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text",
+&"value": ""
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 40,
+"kind": "operator",
+"parameters": {
+&"operator": "*",
+&"b": -1.0
+},
+"position": Vector2(3300, 850)
+}, {
+"id": 41,
+"kind": "get",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 42,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 43,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 44,
+"kind": "get",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 45,
+"kind": "call_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "set"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 46,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Tracers"
+},
+"position": Vector2(3600, 850)
+}, {
+"id": 47,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(3600, 680)
+}, {
+"id": 48,
+"kind": "get",
+"parameters": {
+&"name": "fade"
+},
+"position": Vector2(3600, 510)
+}, {
+"id": 49,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(3600, 340)
+}, {
+"id": 50,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0.0
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 51,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible"
+},
+"position": Vector2(3600, 0)
+}],
+"wires": [[2, 0, 3, 0], [1, 1, 3, 1], [3, 0, 4, 0], [4, 0, 5, 1], [6, 0, 7, 0], [1, 1, 7, 1], [7, 0, 8, 0], [8, 0, 9, 1], [10, 0, 11, 0], [1, 1, 11, 1], [11, 0, 12, 0], [12, 0, 13, 1], [14, 0, 15, 0], [1, 1, 15, 1], [15, 0, 16, 0], [16, 0, 17, 1], [19, 0, 20, 0], [18, 0, 21, 1], [20, 0, 21, 2], [23, 0, 24, 0], [22, 0, 25, 1], [24, 0, 25, 2], [27, 0, 28, 3], [26, 0, 29, 1], [28, 0, 29, 2], [30, 0, 31, 0], [32, 0, 33, 0], [31, 0, 34, 0], [33, 0, 34, 1], [34, 0, 35, 1], [36, 0, 37, 1], [1, 0, 5, 0], [5, 0, 9, 0], [9, 0, 13, 0], [13, 0, 17, 0], [17, 0, 21, 0], [21, 0, 25, 0], [25, 0, 29, 0], [29, 0, 37, 0], [37, 1, 35, 0], [38, 0, 39, 1], [35, 0, 39, 0], [1, 1, 40, 0], [41, 0, 42, 0], [37, 2, 42, 1], [42, 0, 43, 0], [40, 0, 43, 1], [44, 0, 45, 1], [37, 2, 45, 2], [43, 0, 45, 3], [46, 0, 47, 0], [37, 2, 47, 1], [48, 0, 49, 0], [37, 2, 49, 1], [49, 0, 50, 0], [47, 0, 51, 1], [50, 0, 51, 2], [37, 0, 45, 0], [45, 0, 51, 0]]
+}, {
+"frames": [],
+"name": "feet",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "query_method",
+"parameters": {
+&"class": "CharacterBody3D",
+&"method": "is_on_floor"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "air"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 7,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 8,
+"kind": "set",
+"parameters": {
+&"name": "air"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "air"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0.3
+},
+"position": Vector2(900, 170)
+}, {
+"id": 11,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 12,
+"kind": "set",
+"parameters": {
+&"name": "air",
+&"value": 0.0
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 13,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Land"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 14,
+"kind": "query_utility",
+"parameters": {
+&"function": "randf_range",
+&"argument_0": 0.95,
+&"argument_1": 1.05
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 15,
+"kind": "set_property",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"property": "pitch_scale"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 16,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 17,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Fx/Puff"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 18,
+"kind": "get",
+"parameters": {
+&"name": "fx_puff"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 19,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 20,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 21,
+"kind": "call_method",
+"parameters": {
+&"class": "CPUParticles3D",
+&"method": "restart"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 22,
+"kind": "get",
+"parameters": {
+&"name": "fx_puff"
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 23,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 24,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 6
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 25,
+"kind": "set",
+"parameters": {
+&"name": "fx_puff"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 26,
+"kind": "get_property",
+"parameters": {
+&"class": "CharacterBody3D",
+&"property": "velocity"
+},
+"position": Vector2(3300, 1530)
+}, {
+"id": 27,
+"kind": "decompose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(3300, 1360)
+}, {
+"id": 28,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3300, 1190)
+}, {
+"id": 29,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3300, 1020)
+}, {
+"id": 30,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(3300, 850)
+}, {
+"id": 31,
+"kind": "query_utility",
+"parameters": {
+&"function": "sqrt"
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 32,
+"kind": "get",
+"parameters": {
+&"name": "stride"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 33,
+"kind": "operator",
+"parameters": {
+&"operator": ">=",
+&"b": 2.6
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 34,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3000, 0)
+}, {
+"id": 35,
+"kind": "get",
+"parameters": {
+&"name": "stride"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 36,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 37,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 38,
+"kind": "set",
+"parameters": {
+&"name": "stride"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 39,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 11.0
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 40,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3600, 0)
+}, {
+"id": 41,
+"kind": "get",
+"parameters": {
+&"name": "stride"
+},
+"position": Vector2(3900, 340)
+}, {
+"id": 42,
+"kind": "operator",
+"parameters": {
+&"operator": "-",
+&"b": 2.6
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 43,
+"kind": "set",
+"parameters": {
+&"name": "stride"
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 44,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Step"
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 45,
+"kind": "query_utility",
+"parameters": {
+&"function": "randf_range",
+&"argument_0": 0.92,
+&"argument_1": 1.1
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 46,
+"kind": "set_property",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"property": "pitch_scale"
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 47,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 48,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Fx/Dust"
+},
+"position": Vector2(4800, 510)
+}, {
+"id": 49,
+"kind": "get",
+"parameters": {
+&"name": "fx_dust"
+},
+"position": Vector2(4800, 340)
+}, {
+"id": 50,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity",
+&"method": "get_child"
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 51,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "global_position"
+},
+"position": Vector2(4800, 0)
+}, {
+"id": 52,
+"kind": "call_method",
+"parameters": {
+&"class": "CPUParticles3D",
+&"method": "restart"
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 53,
+"kind": "get",
+"parameters": {
+&"name": "fx_dust"
+},
+"position": Vector2(5400, 510)
+}, {
+"id": 54,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": 1
+},
+"position": Vector2(5400, 340)
+}, {
+"id": 55,
+"kind": "operator",
+"parameters": {
+&"operator": "%",
+&"b": 6
+},
+"position": Vector2(5400, 170)
+}, {
+"id": 56,
+"kind": "set",
+"parameters": {
+&"name": "fx_dust"
+},
+"position": Vector2(5400, 0)
+}],
+"wires": [[2, 0, 3, 0], [3, 0, 4, 1], [2, 0, 5, 0], [1, 0, 4, 0], [6, 0, 7, 0], [1, 1, 7, 1], [7, 0, 8, 1], [4, 1, 8, 0], [9, 0, 10, 0], [10, 0, 11, 1], [4, 0, 11, 0], [13, 0, 15, 1], [14, 0, 15, 2], [13, 0, 16, 1], [17, 0, 19, 0], [18, 0, 19, 1], [19, 0, 20, 1], [5, 0, 20, 2], [19, 0, 21, 1], [22, 0, 23, 0], [23, 0, 24, 0], [24, 0, 25, 1], [11, 0, 15, 0], [15, 0, 16, 0], [16, 0, 20, 0], [20, 0, 21, 0], [21, 0, 25, 0], [25, 0, 12, 0], [11, 1, 12, 0], [2, 0, 26, 0], [26, 0, 27, 0], [27, 0, 28, 0], [27, 0, 28, 1], [27, 2, 29, 0], [27, 2, 29, 1], [28, 0, 30, 0], [29, 0, 30, 1], [30, 0, 31, 0], [32, 0, 33, 0], [33, 0, 34, 1], [31, 0, 36, 0], [1, 1, 36, 1], [35, 0, 37, 0], [36, 0, 37, 1], [37, 0, 38, 1], [12, 0, 38, 0], [38, 0, 34, 0], [31, 0, 39, 0], [39, 0, 40, 1], [41, 0, 42, 0], [42, 0, 43, 1], [44, 0, 46, 1], [45, 0, 46, 2], [44, 0, 47, 1], [34, 0, 43, 0], [43, 0, 46, 0], [46, 0, 47, 0], [47, 0, 40, 0], [48, 0, 50, 0], [49, 0, 50, 1], [50, 0, 51, 1], [5, 0, 51, 2], [50, 0, 52, 1], [53, 0, 54, 0], [54, 0, 55, 0], [55, 0, 56, 1], [40, 0, 51, 0], [51, 0, 52, 0], [52, 0, 56, 0]]
+}, {
+"frames": [],
+"name": "bed",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "bed"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "operator",
+"parameters": {
+&"operator": "<=",
+&"b": 0.0
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "bed"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 6,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 7,
+"kind": "set",
+"parameters": {
+&"name": "bed"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 8,
+"kind": "set",
+"parameters": {
+&"name": "bed",
+&"value": 12.0
+},
+"position": Vector2(900, 0)
+}, {
+"id": 9,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Audio/Ambient"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 10,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(1200, 0)
+}],
+"wires": [[2, 0, 3, 0], [3, 0, 4, 1], [5, 0, 6, 0], [1, 1, 6, 1], [6, 0, 7, 1], [1, 0, 7, 0], [7, 0, 4, 0], [9, 0, 10, 1], [4, 0, 8, 0], [8, 0, 10, 0]]
+}, {
+"frames": [],
+"name": "_step",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "over"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "input_action",
+"parameters": {
+&"action": "restart",
+&"state": "just_pressed"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 5,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 6,
+"kind": "stage",
+"parameters": {},
+"position": Vector2(900, 170)
+}, {
+"id": 7,
+"kind": "call_method",
+"parameters": {
+&"class": "Stage",
+&"method": "reload_current_scene"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 8,
+"kind": "sequence",
+"parameters": {
+&"pins": 8
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 9,
+"kind": "call_function",
+"parameters": {
+&"function": "spawn",
+&"pins": 1
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 10,
+"kind": "call_function",
+"parameters": {
+&"function": "drones",
+&"pins": 1
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 11,
+"kind": "call_function",
+"parameters": {
+&"function": "weapon",
+&"pins": 1
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 12,
+"kind": "call_function",
+"parameters": {
+&"function": "pickups",
+&"pins": 1
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 13,
+"kind": "call_function",
+"parameters": {
+&"function": "effects",
+&"pins": 1
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 14,
+"kind": "call_function",
+"parameters": {
+&"function": "animate_player",
+&"pins": 1
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 15,
+"kind": "call_function",
+"parameters": {
+&"function": "feet",
+&"pins": 1
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 16,
+"kind": "call_function",
+"parameters": {
+&"function": "bed",
+&"pins": 1
+},
+"position": Vector2(3600, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 0, 3, 0], [4, 0, 5, 1], [3, 0, 5, 0], [6, 0, 7, 1], [5, 0, 7, 0], [3, 1, 8, 0], [1, 1, 9, 2], [8, 0, 9, 0], [1, 1, 10, 2], [8, 1, 10, 0], [1, 1, 11, 2], [8, 2, 11, 0], [1, 1, 12, 2], [8, 3, 12, 0], [1, 1, 13, 2], [8, 4, 13, 0], [1, 1, 14, 2], [8, 5, 14, 0], [1, 1, 15, 2], [8, 6, 15, 0], [1, 1, 16, 2], [8, 7, 16, 0]]
+}, {
+"frames": [],
+"name": "animate_player",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player"
+},
+"position": Vector2(1200, 1020)
+}, {
+"id": 3,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Body/AnimationPlayer"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 4,
+"kind": "get_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "position"
+},
+"position": Vector2(1200, 850)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 6,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Vector3",
+&"method": "distance_to"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 7,
+"kind": "query_utility",
+"parameters": {
+&"function": "maxf",
+&"argument_1": 0.001
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": "/"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "far"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 1.0
+},
+"position": Vector2(300, 170)
+}, {
+"id": 11,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 12,
+"kind": "get_property",
+"parameters": {
+&"class": "AnimationPlayer",
+&"property": "current_animation"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 13,
+"kind": "operator",
+"parameters": {
+&"operator": "!=",
+&"b": "Run"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 14,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 15,
+"kind": "get_property",
+"parameters": {
+&"class": "AnimationPlayer",
+&"property": "current_animation"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 16,
+"kind": "operator",
+"parameters": {
+&"operator": "!=",
+&"b": "Idle"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 17,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 18,
+"kind": "set",
+"parameters": {
+&"name": "far"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 19,
+"kind": "set",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 20,
+"kind": "get",
+"parameters": {
+&"name": "far"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 21,
+"kind": "operator",
+"parameters": {
+&"operator": "/",
+&"b": 7.0
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 22,
+"kind": "query_utility",
+"parameters": {
+&"function": "clampf",
+&"argument_1": 0.7,
+&"argument_2": 1.7
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 23,
+"kind": "set_property",
+"parameters": {
+&"class": "AnimationPlayer",
+&"property": "speed_scale"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 24,
+"kind": "call_method",
+"parameters": {
+&"class": "AnimationPlayer",
+&"method": "play",
+&"argument_0": &"Run"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 25,
+"kind": "set_property",
+"parameters": {
+&"class": "AnimationPlayer",
+&"property": "speed_scale",
+&"value": 1.0
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 26,
+"kind": "call_method",
+"parameters": {
+&"class": "AnimationPlayer",
+&"method": "play",
+&"argument_0": &"Idle"
+},
+"position": Vector2(2700, 0)
+}],
+"wires": [[2, 0, 4, 0], [4, 0, 6, 0], [5, 0, 6, 1], [1, 1, 7, 0], [6, 0, 8, 0], [7, 0, 8, 1], [9, 0, 10, 0], [10, 0, 11, 1], [3, 0, 12, 0], [12, 0, 13, 0], [13, 0, 14, 1], [3, 0, 15, 0], [15, 0, 16, 0], [16, 0, 17, 1], [8, 0, 18, 1], [4, 0, 19, 1], [1, 0, 18, 0], [18, 0, 19, 0], [19, 0, 11, 0], [20, 0, 21, 0], [21, 0, 22, 0], [3, 0, 23, 1], [22, 0, 23, 2], [11, 0, 23, 0], [23, 0, 14, 0], [3, 0, 24, 1], [14, 0, 24, 0], [11, 1, 17, 0], [3, 0, 25, 1], [3, 0, 26, 1], [17, 0, 25, 0], [25, 0, 26, 0]]
+}, {
+"frames": [],
+"name": "_frame",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "input_action",
+"parameters": {
+&"action": "view",
+&"state": "just_pressed"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "sequence",
+"parameters": {
+&"pins": 3
+},
+"position": Vector2(600, 0)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 6,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": false
+},
+"position": Vector2(900, 170)
+}, {
+"id": 7,
+"kind": "set",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 8,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 9,
+"kind": "select",
+"parameters": {
+&"a": &"Chase",
+&"b": &"Eyes"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 10,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Views"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 11,
+"kind": "call_method",
+"parameters": {
+&"class": "ControllerSwitch3D",
+&"method": "select"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 12,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Body"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 13,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 14,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 15,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Blaster"
+},
+"position": Vector2(1800, 1020)
+}, {
+"id": 16,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 17,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": false
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 18,
+"kind": "get",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 19,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 0
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 20,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 21,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 22,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Scatter"
+},
+"position": Vector2(2100, 1020)
+}, {
+"id": 23,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 24,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": false
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 25,
+"kind": "get",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 26,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 1
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 27,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 28,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 29,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera/Rail"
+},
+"position": Vector2(2400, 1020)
+}, {
+"id": 30,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(2400, 850)
+}, {
+"id": 31,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": false
+},
+"position": Vector2(2400, 680)
+}, {
+"id": 32,
+"kind": "get",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 33,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": 2
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 34,
+"kind": "operator",
+"parameters": {
+&"operator": "and"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 35,
+"kind": "set_property",
+"parameters": {
+&"class": "Entity3D",
+&"property": "visible"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 36,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Camera"
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 37,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 38,
+"kind": "operator",
+"parameters": {
+&"operator": "==",
+&"b": false
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 39,
+"kind": "set_property",
+"parameters": {
+&"class": "Camera3D",
+&"property": "current"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 40,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Boom/ChaseCamera"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 41,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 42,
+"kind": "set_property",
+"parameters": {
+&"class": "Camera3D",
+&"property": "current"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 43,
+"kind": "get",
+"parameters": {
+&"name": "chase"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 44,
+"kind": "select",
+"parameters": {
+&"a": EntityPath("../Views/Chase"),
+&"b": EntityPath("../Views/Eyes")
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 45,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Input"
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 46,
+"kind": "set_property",
+"parameters": {
+&"class": "DeviceSampler",
+&"property": "controller"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 47,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Player/Touch"
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 48,
+"kind": "set_property",
+"parameters": {
+&"class": "ScreenSampler",
+&"property": "controller"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 49,
+"kind": "get",
+"parameters": {
+&"name": "gun"
+},
+"position": Vector2(4200, 1360)
+}, {
+"id": 50,
+"kind": "get",
+"parameters": {
+&"name": "reload"
+},
+"position": Vector2(4200, 1190)
+}, {
+"id": 51,
+"kind": "operator",
+"parameters": {
+&"operator": ">",
+&"b": 0.0
+},
+"position": Vector2(4200, 1020)
+}, {
+"id": 52,
+"kind": "get",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(4200, 850)
+}, {
+"id": 53,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4200, 680)
+}, {
+"id": 54,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 1
+},
+"position": Vector2(4200, 510)
+}, {
+"id": 55,
+"kind": "select",
+"parameters": {
+&"a": "..."
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 56,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Life"
+},
+"position": Vector2(3900, 340)
+}, {
+"id": 57,
+"kind": "get",
+"parameters": {
+&"name": "health"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 58,
+"kind": "set_property",
+"parameters": {
+&"class": "Range",
+&"property": "value"
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 59,
+"kind": "get",
+"parameters": {
+&"name": "line"
+},
+"position": Vector2(5400, 1360)
+}, {
+"id": 60,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "size"
+},
+"position": Vector2(5400, 1190)
+}, {
+"id": 61,
+"kind": "get",
+"parameters": {
+&"name": "alive"
+},
+"position": Vector2(5400, 1020)
+}, {
+"id": 62,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "count",
+&"argument_0": true
+},
+"position": Vector2(5400, 850)
+}, {
+"id": 63,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(5400, 680)
+}, {
+"id": 64,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Ammo"
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 65,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 66,
+"kind": "get",
+"parameters": {
+&"name": "spare"
+},
+"position": Vector2(4500, 850)
+}, {
+"id": 67,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4500, 680)
+}, {
+"id": 68,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 1
+},
+"position": Vector2(4500, 510)
+}, {
+"id": 69,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"a": "/ "
+},
+"position": Vector2(4500, 340)
+}, {
+"id": 70,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Spare"
+},
+"position": Vector2(4500, 170)
+}, {
+"id": 71,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(4500, 0)
+}, {
+"id": 72,
+"kind": "constant",
+"parameters": {
+&"value": ["Blaster", "Scatter", "Rail"]
+},
+"position": Vector2(4800, 680)
+}, {
+"id": 73,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(4800, 510)
+}, {
+"id": 74,
+"kind": "query_builtin",
+"parameters": {
+&"type": "String",
+&"method": "to_upper"
+},
+"position": Vector2(4800, 340)
+}, {
+"id": 75,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Weapon"
+},
+"position": Vector2(4800, 170)
+}, {
+"id": 76,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(4800, 0)
+}, {
+"id": 77,
+"kind": "get",
+"parameters": {
+&"name": "wave"
+},
+"position": Vector2(5100, 850)
+}, {
+"id": 78,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 1
+},
+"position": Vector2(5100, 680)
+}, {
+"id": 79,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"a": "ROUND "
+},
+"position": Vector2(5100, 510)
+}, {
+"id": 80,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": " OF 10"
+},
+"position": Vector2(5100, 340)
+}, {
+"id": 81,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Wave"
+},
+"position": Vector2(5100, 170)
+}, {
+"id": 82,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 83,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 1
+},
+"position": Vector2(5400, 510)
+}, {
+"id": 84,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"b": " HOSTILES LEFT"
+},
+"position": Vector2(5400, 340)
+}, {
+"id": 85,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Left"
+},
+"position": Vector2(5400, 170)
+}, {
+"id": 86,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(5400, 0)
+}, {
+"id": 87,
+"kind": "get",
+"parameters": {
+&"name": "health"
+},
+"position": Vector2(5700, 510)
+}, {
+"id": 88,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 1
+},
+"position": Vector2(5700, 340)
+}, {
+"id": 89,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Health"
+},
+"position": Vector2(5700, 170)
+}, {
+"id": 90,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(5700, 0)
+}, {
+"id": 91,
+"kind": "get",
+"parameters": {
+&"name": "score"
+},
+"position": Vector2(6000, 680)
+}, {
+"id": 92,
+"kind": "query_utility",
+"parameters": {
+&"function": "str",
+&"pins": 1
+},
+"position": Vector2(6000, 510)
+}, {
+"id": 93,
+"kind": "operator",
+"parameters": {
+&"operator": "+",
+&"a": "SCORE "
+},
+"position": Vector2(6000, 340)
+}, {
+"id": 94,
+"kind": "entity_at_path",
+"parameters": {
+&"path": "../Screen/Score"
+},
+"position": Vector2(6000, 170)
+}, {
+"id": 95,
+"kind": "set_property",
+"parameters": {
+&"class": "Label",
+&"property": "text"
+},
+"position": Vector2(6000, 0)
+}, {
+"id": 96,
+"kind": "call_function",
+"parameters": {
+&"function": "scope",
+&"pins": 1
+},
+"position": Vector2(6300, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 0, 4, 0], [4, 0, 3, 0], [5, 0, 6, 0], [6, 0, 7, 1], [8, 0, 9, 0], [10, 0, 11, 1], [9, 0, 11, 2], [12, 0, 14, 1], [13, 0, 14, 2], [16, 0, 17, 0], [18, 0, 19, 0], [17, 0, 20, 0], [19, 0, 20, 1], [15, 0, 21, 1], [20, 0, 21, 2], [23, 0, 24, 0], [25, 0, 26, 0], [24, 0, 27, 0], [26, 0, 27, 1], [22, 0, 28, 1], [27, 0, 28, 2], [30, 0, 31, 0], [32, 0, 33, 0], [31, 0, 34, 0], [33, 0, 34, 1], [29, 0, 35, 1], [34, 0, 35, 2], [37, 0, 38, 0], [36, 0, 39, 1], [38, 0, 39, 2], [40, 0, 42, 1], [41, 0, 42, 2], [43, 0, 44, 0], [45, 0, 46, 1], [44, 0, 46, 2], [47, 0, 48, 1], [44, 0, 48, 2], [3, 0, 7, 0], [7, 0, 11, 0], [11, 0, 14, 0], [14, 0, 21, 0], [21, 0, 28, 0], [28, 0, 35, 0], [35, 0, 39, 0], [39, 0, 42, 0], [42, 0, 46, 0], [46, 0, 48, 0], [50, 0, 51, 0], [52, 0, 53, 0], [49, 0, 53, 1], [53, 0, 54, 0], [51, 0, 55, 0], [54, 0, 55, 2], [56, 0, 58, 1], [57, 0, 58, 2], [59, 0, 60, 0], [61, 0, 62, 0], [60, 0, 63, 0], [62, 0, 63, 1], [64, 0, 65, 1], [55, 0, 65, 2], [66, 0, 67, 0], [49, 0, 67, 1], [67, 0, 68, 0], [68, 0, 69, 1], [70, 0, 71, 1], [69, 0, 71, 2], [72, 0, 73, 0], [49, 0, 73, 1], [73, 0, 74, 0], [75, 0, 76, 1], [74, 0, 76, 2], [77, 0, 78, 0], [78, 0, 79, 1], [79, 0, 80, 0], [81, 0, 82, 1], [80, 0, 82, 2], [63, 0, 83, 0], [83, 0, 84, 0], [85, 0, 86, 1], [84, 0, 86, 2], [87, 0, 88, 0], [89, 0, 90, 1], [88, 0, 90, 2], [91, 0, 92, 0], [92, 0, 93, 1], [94, 0, 95, 1], [93, 0, 95, 2], [4, 1, 65, 0], [65, 0, 71, 0], [71, 0, 76, 0], [76, 0, 82, 0], [82, 0, 86, 0], [86, 0, 58, 0], [58, 0, 90, 0], [90, 0, 95, 0], [1, 1, 96, 2], [4, 2, 96, 0]]
+}]
+variables = [{
+"default": [],
+"exported": false,
+"name": "alive",
+"type": 28
+}, {
+"default": [],
+"exported": false,
+"name": "hp",
+"type": 28
+}, {
+"default": [],
+"exported": false,
+"name": "kind",
+"type": 28
+}, {
+"default": [],
+"exported": false,
+"name": "cool",
+"type": 28
+}, {
+"default": [],
+"exported": false,
+"name": "fade",
+"type": 28
+}, {
+"default": [],
+"exported": false,
+"name": "away",
+"type": 28
+}, {
+"default": [],
+"exported": false,
+"name": "clip",
+"type": 28
+}, {
+"default": [],
+"exported": false,
+"name": "spare",
+"type": 28
+}, {
+"default": [],
+"exported": false,
+"name": "line",
+"type": 28
+}, {
+"default": 0,
+"exported": false,
+"name": "gun",
+"type": 2
+}, {
+"default": 100,
+"exported": false,
+"name": "health",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "score",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "wave",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "slot",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "next",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "moved",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "tracer",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "burst",
+"type": 2
+}, {
+"default": 0.0,
+"exported": false,
+"name": "delay",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "reload",
+"type": 3
+}, {
+"default": 1.5,
+"exported": false,
+"name": "gap",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "rest",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "flash",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "marker",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "flare",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "banner",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "spin",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "far",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "zoom",
+"type": 3
+}, {
+"default": Vector3(0, 0, 0),
+"exported": false,
+"name": "aim",
+"type": 9
+}, {
+"default": Vector3(0, 0, 0),
+"exported": false,
+"name": "last",
+"type": 9
+}, {
+"default": Vector3(0, 0, 0),
+"exported": false,
+"name": "step",
+"type": 9
+}, {
+"default": Vector3(0, 0, 0),
+"exported": false,
+"name": "goal",
+"type": 9
+}, {
+"default": false,
+"exported": false,
+"name": "chase",
+"type": 1
+}, {
+"default": false,
+"exported": false,
+"name": "over",
+"type": 1
+}, {
+"default": "Tap Again.",
+"exported": false,
+"name": "hint",
+"type": 4
+}, {
+"default": 0,
+"exported": false,
+"name": "fx_spark",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "fx_hit",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "fx_flash",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "fx_dust",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "fx_puff",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "fx_chip",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "fx_splash",
+"type": 2
+}, {
+"default": 0,
+"exported": false,
+"name": "fx_blast",
+"type": 2
+}, {
+"default": 0.0,
+"exported": false,
+"name": "stride",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "air",
+"type": 3
+}, {
+"default": 0.0,
+"exported": false,
+"name": "bed",
+"type": 3
+}]
+base_type = &"Entity"
